@@ -138,5 +138,6 @@ Yht 7h
 ## 28.11.2026
 
 - 10:30-12:30 register frontend koodaus
+- 14:00-19:15 posterin ja titlen lisäys arvosteluun.
 
-Yht 2h
+Yht 7h 15m
