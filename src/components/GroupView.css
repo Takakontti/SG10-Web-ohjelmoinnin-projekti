@@ -10,6 +10,7 @@
 
 .main-group-container h1 {
   color: var(--main-h1-color);
+  margin-top: 0;
 }
 
 .group-chat-button-container {
