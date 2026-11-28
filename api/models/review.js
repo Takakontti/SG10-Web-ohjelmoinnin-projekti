@@ -1,16 +1,45 @@
 import { pool } from './db.js'
 
 // Tää näyttää tyhmältä mutta javascript ottaa tässä annetun arvon vain jos groupID on undefined.
-const createReview = async (user, stars, review, movie, groupID = '10000000-0000-8000-b000-000000000000') => { 
+const createReview = async (
+  user,
+  stars,
+  review,
+  movie,
+  movieMetadata,
+  groupID = '10000000-0000-8000-b000-000000000000'
+) => { 
     const result = await pool.query(
-      'INSERT INTO reviews(user_id, stars, review, movie_id, group_id) VALUES ($1, $2, $3, $4, $5)',
-      [user, stars, review, movie, groupID]
+      `INSERT INTO reviews(
+        user_id,
+        stars,
+        review,
+        movie_id,
+        movie_title,
+        movie_original_title,
+        movie_poster_path,
+        movie_release_year,
+        group_id
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+      [
+        user,
+        stars,
+        review,
+        movie,
+        movieMetadata.title,
+        movieMetadata.originalTitle,
+        movieMetadata.posterPath,
+        movieMetadata.releaseYear,
+        groupID
+      ]
     )
     return result
   }, 
   showReview = async (movieID) => {
     const result = await pool.query(
-      `SELECT reviews.user_id, users.username, reviews.stars, reviews.review, reviews.posted_date 
+      `SELECT reviews.user_id, users.username, reviews.stars, reviews.review, reviews.posted_date,
+        reviews.movie_id, reviews.movie_title, reviews.movie_original_title,
+        reviews.movie_poster_path, reviews.movie_release_year
       FROM reviews 
       LEFT JOIN users 
       ON reviews.user_id = users.id 
@@ -23,7 +52,9 @@ const createReview = async (user, stars, review, movie, groupID = '10000000-0000
   },
   showGroupReviews = async (groupID, limit, offset) => {
     const result = await pool.query(
-      `SELECT reviews.id, reviews.user_id, users.username, reviews.stars, reviews.review, reviews.movie_id, reviews.group_id, reviews.posted_date
+      `SELECT reviews.id, reviews.user_id, users.username, reviews.stars, reviews.review,
+        reviews.movie_id, reviews.movie_title, reviews.movie_original_title, reviews.movie_poster_path, 
+        reviews.movie_release_year, reviews.group_id, reviews.posted_date
       FROM reviews
       LEFT JOIN users
       ON reviews.user_id = users.id

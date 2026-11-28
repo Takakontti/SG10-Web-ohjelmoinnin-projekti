@@ -122,8 +122,16 @@
 }
 
 .login-success {
-    margin-bottom: 15px;
+    position: absolute;
+    bottom: 70%;
+    left: 50%;
+    width: 90%;
+    box-sizing: border-box;
+    background-color: color-mix(in srgb, var(--success-color) 15%, var(--main-bg-color) 85%);
+    border-radius: 8px;
     color: var(--success-color);
+    font-size: small;
+    transform: translateX(-50%);
 }
 
 @media (max-width: 480px) {
