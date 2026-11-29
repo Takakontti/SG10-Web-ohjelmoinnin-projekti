@@ -161,4 +161,8 @@
   .group-participant-list {
     display: flex;
   }
+
+  .filler {
+    width: 0;
+  }
 }
