@@ -67,21 +67,23 @@ export default function GroupView() {
         <div className='main-group-container'>
           <div className='group-chat-button-container'>
             <button className="group-settings-btn" onClick={groupCreation}>
-              <i className="bi bi-gear-fill" aria-hidden="true" />
+              <i className="bi bi-plus-lg" aria-hidden="true" />
             </button>
-
-            <Form.Group className='mb-3' controlId='formReviewGroup'>
-              <Form.Select
-                className='group-select'
-                value={selectedGroupId}
-                onChange={(event) => groupNames(event.target.value)}
-                disabled={groupsLoading || groups.length === 0}
-              >
-                {!groupsLoading && groups.map((group) => (
-                  <option value={group.id} key={group.id}>{group.name}</option>
-                ))}
-              </Form.Select>
-            </Form.Group>
+            <div className='group-select-container'>
+              {groupsError && <p className='group-error' role='alert'>{groupsError}</p>}
+              {groupsLoading && <p>Ladataan ryhmiä...</p>}
+              {groups.map((group) => (
+                <button
+                  key={group.id}
+                  className='group-select-btn'
+                  onClick={() => groupNames(group.id)}
+                  disabled={groupsLoading}
+                >
+                  {Array.from(group.name)[0].toUpperCase()}
+                </button>
+              ))}
+            </div>
+          
 
             <button
               className="new-list-btn"
@@ -92,7 +94,7 @@ export default function GroupView() {
                 state: { selectedGroupId, selectedGroupName: groupName }
               })}
             >
-              <i className="bi bi-list-ul" aria-hidden="true" />
+              <i className="bi bi-bookmark-plus-fill" aria-hidden="true" />
             </button>
           </div>
 

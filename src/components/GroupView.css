@@ -88,6 +88,39 @@
   font-size: 1rem;
 }
 
+.group-select-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  direction: rtl;
+  gap: 0.5rem;
+  flex-grow: 1;
+  max-height: 55rem; /* Tarvitaan koska ryhmä sivu skaalaa itsensä muuten isommaksi. */
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  overflow-y: auto;
+  background-color: color-mix(in srgb, var(--box-shadow-2) 15%, var(--main-bg-color) 85%); /* I LOVE MIXING COLORS */
+  border-radius: 8px;
+}
+
+.group-select-btn {
+  display: flex;
+  place-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--nav-button-icon-color);
+  border: var(--border-5);
+  background-color: var(--group-button-bg);
+  cursor: pointer;
+  font-size: large;
+  font-weight: 600;
+}
+
 @media (min-width: 1300px) {
   .main-group-container{
     width: 80rem;
