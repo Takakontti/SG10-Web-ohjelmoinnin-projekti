@@ -141,3 +141,7 @@ Yht 7h
 - 14:00-19:15 posterin ja titlen lisäys arvosteluun.
 
 Yht 7h 15m
+
+## 29.11.2026
+
+- 11:00-14:00 ryhmä listan luominen
