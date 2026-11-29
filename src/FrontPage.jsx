@@ -27,22 +27,6 @@ export default function FrontPage() {
             <i className="bi bi-search" aria-hidden='true' />
           </button>
         </Form>
-
-        <div className='colour-container'>
-          <h1 className='logo-colour-1' >MovCha</h1>
-          <h1 className='logo-colour-2' >MovCha</h1>
-          <h1 className='logo-colour-3' >MovCha</h1>
-          <h1 className='logo-colour-4' >MovCha</h1>
-          <h1 className='logo-colour-5' >MovCha</h1>
-        </div>
-
-        <div className='colour-container' >
-          <h1 className='main-colour-1' >MovCha</h1>
-          <h1 className='main-colour-2' >MovCha</h1>
-          <h1 className='main-colour-3' >MovCha</h1>
-          <h1 className='main-colour-4' >MovCha</h1>
-          <h1 className='main-colour-5' >MovCha</h1>
-        </div>
       </div>
     </div>
   )
