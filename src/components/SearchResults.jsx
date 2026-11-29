@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './SearchResults.css'
 import axios from 'axios'
-import { Link, Links, useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import NavBar from './NavBar'
 
 export default function SearchResults() {
