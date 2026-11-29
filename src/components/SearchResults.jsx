@@ -63,13 +63,21 @@ export default function SearchResults() {
     }
   }
 
+  function errorHandler(){
+    if(error===''){
+      return <></>
+    }else{
+      return <p className='search-error-card'>{error}</p>
+    }
+  }
+
   return (
     <>
       <div className='search-foundation'>
         <NavBar />
         <div className='search-container'>
           <h1>Hakutulokset:</h1>
-          <p className='search-error-card'>{error}</p>
+          {errorHandler()}
           <ul className='movie-card-container'>
             {searchData.map(
               (movie) => {
