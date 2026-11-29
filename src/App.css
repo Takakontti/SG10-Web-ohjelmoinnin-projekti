@@ -1,51 +1,3 @@
-* {
-  --main-bg-color: #060f16;
-  --search-card-bg-color: #010b13;
-  --search-card-title-bg-color: #3D3333;
-  --search-card-desc-bg-color: #2B2424;
-  --footer-bg-color: #22303c;
-  --button-color: #3b3837;
-  --nav-button-color: #e1ae8e;
-  --border-1: 1px solid #e1ae8e;
-  --border-2: 2px solid #b77e12b3;
-  --border-3: 1px solid #a9924b;
-  --border-4: 3px solid #a9924b;
-  --box-shadow-1: 0 0 10px #e77e3c;
-  --star-color: #f0b429;
-  --error-color: #ac2b0c;
-  --success-color: #009600;
-  --small-text-color: #e5e5e5;
-  --input-text-color: #EDE2C7;
-  --nav-button-icon-color: #e4c89f;
-  --group-member-list-bg: #0b2434ca;
-
-  /* Newer colours below here */
-  --group-button-bg: #0b2434ca;
-  --main-bg-color-2: #010b13; 
-  --colour-p-red: #6d4a5b;
-  --main-h1-color: #e4c89f;
-  --border-5: 2px solid #6d4a5b9e;
-  --border-6: 2px solid #0b2434;
-  --box-shadow-2: #6d4a5b;
-  --box-shadow-3: #0b2434;
-  --box-shadow-4: #9c4a36;
-  --login-button-colour: #2e6f5eb7;
-
-  --test-colour-ink-black: #010B13;
-  --test-colour-teal: #2e6f5e;
-  --test-colour-rusty-red: #9c4a36;
-  --test-colour-warm-white: #EDE2C7;
-  --test-colour-b-blue: #22303c;
-
-  --Lid: #44362f;
-  --Cup: #e4c89f;
-  --Sleeve: #b88543;
-  --Ribbon: #010b13;
-  --Ribbon-gaps: #e5e5e5;
-
-  --cool-colour: #e77e3c;
-}
-
 #root {
   width: 100%;
   margin: 0 auto;
@@ -58,7 +10,7 @@
   min-height: 100vh;
 }
 
-.logo {
+/*.logo {
   height: 6em;
   padding: 1.5em;
   will-change: filter;
@@ -94,4 +46,4 @@
 
 .read-the-docs {
   color: #888;
-}
+}*/

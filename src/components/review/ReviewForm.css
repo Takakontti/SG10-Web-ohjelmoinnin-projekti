@@ -11,6 +11,7 @@
 .review-title {
   text-align: center;
   margin-bottom: 20px;
+  color: var(--main-h1-color);
 }
 
 .review-buttons {
@@ -21,19 +22,20 @@
   flex: 0 0 8rem;
   margin-bottom: 0;
   text-align: left;
+  color: var(--main-h1-color);
 }
 
 .review-form-container .mb-3 .form-control {
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
-  border: var(--border-2);
+  border: var(--border-5);
   border-radius: 8px;
   background-color: var(--main-bg-color);
 }
 
 .review-form-container .group-select {
-  border: var(--border-2);
+  border: var(--border-5);
   border-radius: 8px;
   background-color: var(--main-bg-color);
   width: 100%;
