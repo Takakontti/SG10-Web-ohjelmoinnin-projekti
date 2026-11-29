@@ -1,11 +1,20 @@
 .main-group-container {
   display: flex;
-  position: relative;
-  width: 80rem;
-  padding: 30px;
+  position: unset;
+  margin-bottom: 2rem;
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+  width: 100%;
+  padding: 1.875rem;
+  overflow: auto;
+  overflow-x: scroll;
   border-radius: 5px;
   box-shadow: 0 0 10px var(--box-shadow-2);
   background-color: var(--main-bg-color);
+}
+
+.main-group-container::-webkit-scrollbar {
+  display: none;
 }
 
 .main-group-container h1 {
@@ -28,7 +37,7 @@
 
 .group-review-list {
   width: 100%;
-  height: 55rem;
+  height: 100%;
   overflow: hidden; /* No more magic */
 }
 
@@ -79,8 +88,9 @@
   font-size: 1rem;
 }
 
-@media only screen and (max-width: 414px) {
+@media (min-width: 1300px) {
   .main-group-container{
-    width: 100%;
+    width: 80rem;
+    position: relative;
   }
 }
