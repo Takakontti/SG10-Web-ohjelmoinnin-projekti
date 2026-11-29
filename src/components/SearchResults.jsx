@@ -69,7 +69,7 @@ export default function SearchResults() {
         <NavBar />
         <div className='search-container'>
           <h1>Hakutulokset:</h1>
-          <p className='error-card'>{error}</p>
+          <p className='search-error-card'>{error}</p>
           <ul className='movie-card-container'>
             {searchData.map(
               (movie) => {

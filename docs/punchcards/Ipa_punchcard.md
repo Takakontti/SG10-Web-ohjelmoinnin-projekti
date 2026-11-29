@@ -117,3 +117,4 @@ Yht 8h 15min
 ## 29.11.2026
 
 * CSS-parannuksia vähän kaikkialle 12:45-13:40
+* Error-handling parannuksia elokuvasivuille ja SQL-muutoksia 13:40-15:55

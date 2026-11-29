@@ -22,6 +22,19 @@
   zoom: 0.9;
 }
 
+.movie-error-card{
+  height: fit-content;
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--error-color);
+  background-color: color-mix(in srgb, var(--error-color) 15%, var(--main-bg-color) 85%);
+  border-radius: 8px;
+  width: fit-content;
+  margin-left: auto; /*There is no justify self in flexboxes*/
+  margin-right: auto;
+  padding: 0.625rem;;
+}
+
 .movie-info-container {
   display: inline-flex;
   flex-direction: column;
@@ -114,10 +127,10 @@
   background-color: var(--search-card-title-bg-color);
 }
 
-.reviewList{ /* This will change after we add "friend" reviews to this page */
+/*.reviewList{ This will change after we add "friend" reviews to this page
   width: 100%;
   flex-direction: column-reverse;
-}
+}*/
 
 @media (min-width: 450px){
   .movie-container {
