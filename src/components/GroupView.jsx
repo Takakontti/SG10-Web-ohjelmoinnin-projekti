@@ -65,7 +65,7 @@ export default function GroupView() {
         <NavBar />
 
         <div className='main-group-container'>
-          <div className='group-chat-button-container'>
+          <div className='action group-chat-button-container'>
             <button className="group-settings-btn" onClick={groupCreation}>
               <i className="bi bi-plus-lg" aria-hidden="true" />
             </button>
@@ -105,7 +105,7 @@ export default function GroupView() {
             </div>
           </div>
 
-          <div className='group-chat-participants'>
+          <div className='action group-chat-participants'>
             <h1>Jäsenet</h1>
             {selectedGroupId === '' ? <p>Odotetaan</p> : <GroupMembers groupId={selectedGroupId} />}
           </div>

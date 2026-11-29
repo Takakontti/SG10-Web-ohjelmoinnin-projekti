@@ -8,6 +8,7 @@
   padding: 1.875rem;
   overflow: auto;
   overflow-x: scroll;
+  scroll-snap-type: x mandatory;
   border-radius: 5px;
   box-shadow: 0 0 10px var(--color-p-red);
   background-color: var(--main-bg-color);
@@ -23,6 +24,7 @@
 }
 
 .group-chat-button-container {
+  position: sticky;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -33,6 +35,17 @@
   flex-direction: column;
   flex-grow: 2;
   padding: 10px;
+  scroll-snap-align: start;
+}
+
+.action,
+.group-chat-section {
+  min-width: 90%;
+}
+
+.action {
+  display: flex;
+  align-items: center;
 }
 
 .group-review-list {
@@ -61,6 +74,7 @@
 }
 
 .group-chat-participants {
+  position: sticky;
   display: flex;
   flex-direction: column;
   width: 7.5rem;
@@ -125,5 +139,10 @@
   .main-group-container{
     width: 80rem;
     position: relative;
+  }
+
+  .action,
+  .group-chat-section {
+    min-width: 0%;
   }
 }
