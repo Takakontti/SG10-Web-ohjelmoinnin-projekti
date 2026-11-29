@@ -4,7 +4,7 @@
   width: 80rem;
   padding: 30px;
   border-radius: 5px;
-  box-shadow: 0 0 10px var(--box-shadow-2);
+  box-shadow: 0 0 10px var(--color-p-red);
   background-color: var(--main-bg-color);
 }
 

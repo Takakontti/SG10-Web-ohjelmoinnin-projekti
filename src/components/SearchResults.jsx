@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './SearchResults.css'
 import axios from 'axios'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, Links, useSearchParams } from 'react-router'
 import NavBar from './NavBar'
 
 export default function SearchResults() {
@@ -10,12 +10,6 @@ export default function SearchResults() {
   const [lastPage,setLastPage] = useState(0)
   const [getPage,setGetPage] = useState(1)
   const [error,setError] = useState('')
-  const navigate = useNavigate()
-
-  const moviePage = (event,id) => {
-    event.preventDefault()
-    navigate(`/movie?id=${id}`)
-  }
 
   useEffect(() =>{
     async function loadMovies() {
@@ -75,17 +69,13 @@ export default function SearchResults() {
         <NavBar />
         <div className='search-container'>
           <h1>Hakutulokset:</h1>
-          <h2 className='error-card'>{error}</h2>
+          <p className='error-card'>{error}</p>
           <ul className='movie-card-container'>
             {searchData.map(
               (movie) => {
                 return(
                   <li className='movie-card' key={movie.id}>
-                    <div className='movie-card-content'
-                      role='button' tabIndex={0}
-                      onKeyDown={(event) => {if(event.key === 'Enter'){moviePage(event,movie.movieId)}}}
-                      onClick={(event) => {moviePage(event,movie.movieId)}}>
-                        
+                    <Link className='movie-card-content' to={`/movie?id=${movie.movieId}`}>
                       <img src={movie.posterPath} alt="Movie poster" />
                       <div className='movie-card-text-box'>
                         <div className='movie-card-title-box'>
@@ -94,7 +84,7 @@ export default function SearchResults() {
                         </div>
                         <p>{movie.overview}</p>
                       </div>
-                    </div>
+                    </Link>
                   </li> 
                 )
               }

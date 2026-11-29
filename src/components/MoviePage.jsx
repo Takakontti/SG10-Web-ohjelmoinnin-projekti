@@ -36,7 +36,7 @@ export default function MoviePage() {
         <NavBar />
         <div className='movie-container'>
           <div className='movie-info-container'>
-              <img src={movieData.posterPath} alt="movie poster" className='movie-page-poster' />
+              <img src={movieData.posterPath} alt="movie poster"/>
             <div className="movie-text-container">
               <h1>{movieData.title}</h1>
               <h2>{movieData.originalTitle}{movieData.releaseYear}</h2>
