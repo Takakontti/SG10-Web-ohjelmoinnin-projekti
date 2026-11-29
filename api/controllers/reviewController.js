@@ -1,11 +1,26 @@
 import { createReview, showReview, showGroupReviews } from '../models/review.js'
 
 const postReview = async (req, res, next) => {
-    const { stars, reviewText, movieID, groupID } = req.body
+    const {
+      stars,
+      reviewText,
+      movieID,
+      movieTitle,
+      movieOriginalTitle,
+      moviePosterPath,
+      movieReleaseYear,
+      groupID
+    } = req.body
 
     try {
       const userId = req.user.id
-      await createReview(userId, stars, reviewText, movieID, groupID || undefined)
+
+      await createReview(userId, stars, reviewText, movieID, {
+        title: movieTitle || `Elokuva ${movieID}`,
+        originalTitle: movieOriginalTitle || null,
+        posterPath: moviePosterPath || null,
+        releaseYear: movieReleaseYear
+      }, groupID || undefined)
       return res.status(201).json({ message: 'Review created successfully' })
     }
     catch(err) {
