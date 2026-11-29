@@ -3,7 +3,7 @@ import axios from 'axios'
 import { useSearchParams } from 'react-router'
 import './MoviePage.css'
 import ReviewForm from './review/ReviewForm.jsx'
-import ReviewList from './review/ReviewList.jsx'
+import MovieReviewList from './review/MovieReviewList.jsx'
 import NavBar from './NavBar.jsx'
 
 export default function MoviePage() {
@@ -57,9 +57,16 @@ export default function MoviePage() {
           </div>
           <div className='movie-review-container'>
             <div className='movie-review-form-box'>
-              <ReviewForm movieId={searchPhrase} onSubmitted={()=>{setRefreshProp(value => value+1)}} />
+              <ReviewForm
+                movieId={searchPhrase}
+                movieTitle={movieData.title}
+                movieOriginalTitle={movieData.originalTitle || null}
+                moviePosterPath={movieData.posterPath}
+                movieReleaseYear={movieData.releaseYear ? Number(movieData.releaseYear) : null}
+                onSubmitted={() => setRefreshProp((value) => value + 1)}
+              />
             </div>
-            <ReviewList movieId={searchPhrase} refreshProp={refreshProp}/>
+            <MovieReviewList movieId={searchPhrase} refreshProp={refreshProp}/>
           </div>
         </div>
       </div>

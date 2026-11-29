@@ -111,21 +111,41 @@ function ReviewList({ groupId }) {
       skipAnimationFrameInResizeObserver
       increaseViewportBy={{ top: 300 }}
       itemContent={(_, review) => {
-        const rating = review.stars / 2
+        const title = review.movie_title || `Elokuva ${review.movie_id}`
+        const originalTitle = review.movie_original_title
+        const releaseYear = review.movie_release_year
+        const postedDate = new Date(review.posted_date).toLocaleDateString()
 
         return (
           <li className='review'>
-            <h2>{review.username || 'Käyttäjä'}</h2>
-            <div className='review-stars' role='img'>
-              {STARS.map((star) => (
-                <i
-                  className={`bi ${getStarIcon(rating, star)} star-rating-icon`}
-                  key={star}
-                  aria-hidden='true'
-                />
-              ))}
+            <h2 className='review-username'>{review.username || 'Käyttäjä'}</h2>
+            <div className='review-card'>
+              {postedDate && <time className='review-post-date'>{postedDate}</time>}
+              <img
+                className='review-poster'
+                src={review.movie_poster_path || 'src/assets/posterNotFound.png'}
+                alt={`${title} poster`}
+              />
+              <div className='review-movie-rating'>
+                <div className='review-movie-details'>
+                  <div className='review-title-row'>
+                    <h3>{title}</h3>
+                    {releaseYear && <span className='review-release-year'>({releaseYear})</span>}
+                  </div>
+                  {originalTitle && <p className='review-original-title'>{originalTitle}</p>}
+                </div>
+                <div className='review-stars' role='img'>
+                  {STARS.map((star) => (
+                    <i
+                      className={`bi ${getStarIcon((review.stars / 2), star)} star-rating-icon`}
+                      key={star}
+                      aria-hidden='true'
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
-            <p>{review.review}</p>
+            <p className='review-comment'>{review.review}</p>
           </li>
         )
       }}

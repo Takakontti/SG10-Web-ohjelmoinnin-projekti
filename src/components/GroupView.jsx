@@ -92,21 +92,14 @@ export default function GroupView() {
                 state: { selectedGroupId, selectedGroupName: groupName }
               })}
             >
-              {/* Tähän ehkä löytyy sopivampi ikoni mutta tää on sopivin mitä löysin. */}
               <i className="bi bi-list-ul" aria-hidden="true" />
             </button>
           </div>
 
           <div className='group-chat-section'>
             <h1>{groupName}</h1>
-            <div className='group-chat'>
-              <div className='items'>
-                {selectedGroupId === '' ? <p>Odotetaan</p> : <ReviewList groupId={selectedGroupId} />}
-              </div>
-
-              <div className='search-bar'>
-                {/*<button style={{ margin: '10px'}} onClick={updateReviews}>Päivitä</button>*/}
-              </div>
+            <div className='group-review-list'>
+              {selectedGroupId === '' ? <p>Odotetaan</p> : <ReviewList groupId={selectedGroupId} />}
             </div>
           </div>
 
