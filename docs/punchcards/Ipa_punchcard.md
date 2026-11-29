@@ -112,3 +112,8 @@ Yht 8h 15min
 * Elokuva-backendin suorituskyvyn parantamista 14:40-16:30
 * Frontendin mobiilinäkymän parannusta 16:45-18:45
 * Frontendin mobiilinäkymän parannusta 20:00-22:00
+* Elokuvien haun parantamista 22:00-22:40
+
+## 29.11.2026
+
+* CSS-parannuksia vähän kaikkialle 12:45-13:40

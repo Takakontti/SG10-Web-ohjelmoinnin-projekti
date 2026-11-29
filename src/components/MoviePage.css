@@ -16,7 +16,7 @@
   display: flex;
   border-radius: 5px;
   flex-direction: column;
-  box-shadow: 0 0 10px;
+  box-shadow: 0 0 10px var(--color-p-red);
   height: fit-content;
   margin-bottom: 6.25rem;
   zoom: 0.9;
@@ -34,9 +34,10 @@
   zoom: 0.8;
 }
 
-.movie-page-poster {
+.movie-info-container img {
   height: max-content;
   border-radius: 8px;
+  color: var(--main-h1-color);
 }
 
 .movie-text-container {
@@ -53,12 +54,14 @@
   padding-top: 1.875rem;
   border-top-right-radius: 8px;
   border-top-left-radius: 8px;
+  color: var(--main-h1-color);
 }
 
 .movie-text-container h2{
   background-color: var(--search-card-title-bg-color);
   margin: 0;
   padding-top: 0.9375rem;
+  color: var(--main-h1-color);
 }
 
 .movie-text-container p{
@@ -68,6 +71,7 @@
   padding-top: 0.9375rem;
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
+  color: var(--main-h1-color);
 }
 
 #movie-studios{
