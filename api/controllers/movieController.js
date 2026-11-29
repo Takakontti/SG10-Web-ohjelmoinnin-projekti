@@ -116,6 +116,10 @@ export const getMovieById = async (req,res,next) => {
 
     const resultsRaw = await resultsFunc()
 
+    if(resultsRaw.status!==200){
+      return res.status(resultsRaw.status).json({ message: resultsRaw.statusText})
+    }
+
     function getGenreNames() {// Do this for more things in order to improve backend speeds
       if(resultsFI.data.genres.length === 0){
         return resultsRaw.data.genres.map(genre => genre.name)
@@ -136,9 +140,6 @@ export const getMovieById = async (req,res,next) => {
 
     const prodCompanies = 'Tuotantoyhtiö(t): ' + getProdCompanies().join(", ")
 
-    if(resultsRaw.status!==200){
-      return res.status(resultsRaw.status).json({ message: resultsRaw.statusText})
-    }
 
     function resolvePosterPath(){
       if(resultsRaw.data.poster_path === null){
