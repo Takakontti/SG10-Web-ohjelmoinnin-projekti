@@ -6,16 +6,17 @@ nav {
 }
 
 .nav-btn {
-  border-radius: 10%;
+  border-radius: 8px;
   width: 2.5rem;
   height: 2.5rem;
-  border: var(--border-3);
-  background-color: var(--nav-button-color);
+  border: var(--border-5);
+  background-color: var(--main-bg-color-2);
   cursor: pointer;
   margin-bottom: 0.5rem;
   display: flex;
-  place-content: center center;
+  place-content: center left;
   transition: ease 0.25s;
+  padding-left: 0.5rem;
 }
 
 .nav-btn .bi {
@@ -24,13 +25,27 @@ nav {
   color: var(--nav-button-icon-color);
 }
 
-.nav-btn:hover {  
-  transform: translateX(-12px); /* -12px to the left on hover */
+.nav-btn:hover {
+  border-color: none;
+  box-shadow: none;
 }
 
-@media (min-width: 850px) {
+@media (min-width: 1300px) {
   nav {
     position: relative;
-    left: 15px;
+    left: 3.5rem;
+  }
+
+  .nav-btn {
+    width: 5rem;
+  }
+
+  .nav-btn:hover {  
+    transform: translateX(-12px); /* -12px to the left on hover */
+    box-shadow: 0 0 10px var(--color-p-red);
+    border-color: var(--color-p-red);
+
+    /* box-shadow: var(--box-shadow-1);
+    border-color: var(--cool-color); /* Old colours but REALLY COOL */
   }
 }

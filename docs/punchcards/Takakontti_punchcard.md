@@ -86,3 +86,62 @@ Yht 5h 15m
 
 - 04:45-09:00 ryhmä listojen lisäys tietokantaan.
 - 09:00-13:00 ryhmä listojen API route koodaus.
+
+Yht 8h 15m
+
+## 22.11.2026
+
+- 07:00-11:30 ryhmä listojen käyttöliittymä koodaus.
+- 13:00-15:00 ryhmä listojen käyttöliittymä koodaus.
+- 15:30-16:20 sprint review + push to main.
+
+Yht 7h 20m
+
+## 23.11.2026
+
+- 09:40-10:00 sprint meeting
+- 12:30-16:30 ryhmä listojen käyttöliittymä koodaus
+
+Yht 4h 20m
+
+## 24.11.2026
+
+- 08:00-10:30 ryhmä listojen käyttöliittymä koodaus.
+- 11:45-13:00 ryhmä listojen käyttöliittymä viimeistely.
+- 13:30-16:30 arvostelu backend koodaus
+
+Yht 6h 45m
+
+## 25.11.2026
+
+- 10:00-12:00 arvostelu backend koodaus
+- 14:30-19:00 arvostelu frontend koodaus
+
+Yht 6h 30m
+
+## 26.11.2026
+
+- 10:00-11:00 englannin tunti
+- 12:00-14:00 etusivun hakupalkin parantaminen
+- 14:00-18:00 arvostelu frontend koodaus
+
+Yht 7h
+
+## 27.11.2026
+
+- 11:30-16:30 arvostelu frontend koodaus
+- 19:00-20:30 login frontend koodaus
+- 20:30-21:00 register frontend suunnittelu
+
+Yht 7h
+
+## 28.11.2026
+
+- 10:30-12:30 register frontend koodaus
+- 14:00-19:15 posterin ja titlen lisäys arvosteluun.
+
+Yht 7h 15m
+
+## 29.11.2026
+
+- 11:00-14:00 ryhmä listan luominen

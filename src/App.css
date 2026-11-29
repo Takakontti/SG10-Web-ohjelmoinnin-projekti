@@ -1,36 +1,16 @@
-* {
-  --main-bg-color: #181414;
-  --search-card-bg-color: #1a1a1a;
-  --search-card-title-bg-color: #3D3333;
-  --search-card-desc-bg-color: #2B2424;
-  --footer-bg-color: #589494;
-  --button-color: #3b3837;
-  --nav-button-color: #e1ae8e;
-  --border-1: 1px solid #e1ae8e;
-  --border-2: 2px solid #b77e12b3;
-  --border-3: 1px solid #a9924b;
-  --border-4: 3px solid #a9924b;
-  --star-color: #f0b429;
-  --error-color: #960000;
-  --success-color: #009600;
-  --small-text-color: #ffffff;
-  --nav-button-icon-color: #875e13;
-  --group-member-list-bg: #141111
-}
-
 #root {
   width: 100%;
   margin: 0 auto;
   text-align: center;
 }
 
-.fix {
+.app-parent {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-.logo {
+/*.logo {
   height: 6em;
   padding: 1.5em;
   will-change: filter;
@@ -66,4 +46,4 @@
 
 .read-the-docs {
   color: #888;
-}
+}*/

@@ -4,8 +4,8 @@
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(183, 126, 18, 0.7);
-  background-color: #242424;
+  color: #94601c; /*A97719*/ /*Old colour: #825B13*/
+  background-color: #202527; /*Modified gray, blue ish gray*/
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,13 +18,63 @@
   background-attachment: fixed;*/
 }
 
+* {
+  --main-bg-color: #060f16;
+  --search-card-bg-color: #010b13;
+  --search-card-title-bg-color: #010F1B;
+  --search-card-desc-bg-color: #010D17;
+  --footer-bg-color: #22303c;
+  --button-color: #3b3837;
+  --nav-button-color: #e1ae8e;
+  --border-1: 1px solid #e1ae8e;
+  --border-2: 2px solid #b77e12b3;
+  --border-3: 1px solid #a9924b;
+  --border-4: 3px solid #a9924b;
+  --box-shadow-1: 0 0 10px #e77e3c;
+  --star-color: #f0b429;
+  --error-color: #ac2b0c;
+  --success-color: #009600;
+  --small-text-color: #e5e5e5;
+  --input-text-color: #EDE2C7;
+  --nav-button-icon-color: #e4c89f;
+  --group-member-list-bg: #0b2434ca;
+
+  /* Newer colours below here */
+  --link-color: #646cff;
+  --link-hover-color: #535bf2;
+
+  --group-button-bg: #0b2434ca;
+  --main-bg-color-2: #010b13; 
+  --color-p-red: #6d4a5b;
+  --main-h1-color: #e4c89f;
+  --border-5: 2px solid #6d4a5b9e;
+  --border-6: 2px solid #0b2434;  
+  --box-shadow-3: #0b2434;
+  --box-shadow-4: #9c4a36;
+  --login-button-colour: #2e6f5eb7;
+
+  --test-colour-ink-black: #010B13;
+  --test-colour-teal: #2e6f5e;
+  --test-colour-rusty-red: #9c4a36;
+  --test-colour-warm-white: #EDE2C7;
+  --test-colour-b-blue: #22303c;
+
+  --Lid: #44362f;
+  --Cup: #e4c89f;
+  --Sleeve: #b88543;
+  --Ribbon: #010b13;
+  --Ribbon-gaps: #e5e5e5;
+
+  --cool-color: #e77e3c;
+}
+
 a {
   font-weight: 500;
-  color: #646cff;
+  color: var(--link-color);
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: var(--link-hover-color);
 }
 
 body {
@@ -42,15 +92,15 @@ button {
   border-radius: 8px;
   padding: 0.6em 1.2em;
   font-family: inherit;
-  background-color: #3b3837;
-  border: 1px solid rgb(169, 146, 75);
+  background-color: var(--button-color);
+  border: 1px solid var(--color-p-red);
   cursor: pointer;
   transition: border-color 0.25s;
 }
 
 button:hover {
-  border-color: #e77e3c;
-  box-shadow: 0 0 10px #e77e3c;
+  border-color: var(--color-p-red);
+  box-shadow: 0 0 10px var(--color-p-red);
 }
 
 .no-hover:not(.hover):hover {
@@ -63,7 +113,7 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
+/*@media (prefers-color-scheme: light) {
   :root {
     color: #213547;
     background-color: #ffffff;
@@ -74,4 +124,4 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
-}
+}*/

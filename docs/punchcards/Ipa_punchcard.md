@@ -61,7 +61,7 @@ Yht 1h 50min
 
 # Viikko 47
 
-Yht 5h 45min
+Yht 6h 35min
 
 ## 16.11.2026
 
@@ -75,3 +75,46 @@ Yht 5h 45min
 * Rekisteröitymisen E2E-testin viimeistely 23:10-00:20
 
 Yht 5h 45min
+
+## 17.11.2026
+
+* Scrum-taulun päivitystä 16:10-17:00
+* Elokuvien haku -käyttöliittymän parantaminen 17:30-00:55
+
+Yht 8h 15min
+
+## 23.11.2026
+
+* Testidatan tekoa käsin 08:15-08:45
+* Katselmointi 09:30-10:00
+
+## 24.11.2026
+
+* Testien korjausta 09:05-09:15
+* Scrum-taulun päivitystä 09:15-09:30
+* Testidatan-korjausta 09:30-10:00
+* Elokuvien haun viimeistely 13:35-19:20
+* Elokuvien tiedot -sivun parannusta 19:20-20:20
+
+## 25.11.2026
+
+* Elokuvien tiedot -sivun parannusta 15:50-21:10
+
+## 26.11.2026
+
+* Elokuvien tiedot -sivun mobiilinäkymän tekoa 09:05-09:35
+* Luento 10:00-11:00
+* Elokuvien tiedot -sivun parannusta 11:50-12:50
+* Logon tekoa 15:15-18:25
+
+## 27.11.2026
+
+* Elokuva-backendin suorituskyvyn parantamista 14:40-16:30
+* Frontendin mobiilinäkymän parannusta 16:45-18:45
+* Frontendin mobiilinäkymän parannusta 20:00-22:00
+* Elokuvien haun parantamista 22:00-22:40
+
+## 29.11.2026
+
+* CSS-parannuksia vähän kaikkialle 12:45-13:40
+* Error-handling parannuksia elokuvasivuille ja SQL-muutoksia 13:40-16:25

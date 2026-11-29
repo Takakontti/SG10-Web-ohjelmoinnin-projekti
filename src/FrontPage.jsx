@@ -19,12 +19,14 @@ export default function FrontPage() {
       <NavBar />
   
       <div className='main-container'>
-        <h1>MovCha</h1>
+        <h1 className='logo-colour-2' >MovCha</h1>
 
-        <Form role='search' onSubmit={event => searchPage(event)}>
+        <Form className='search-bar-fp' role='search' onSubmit={event => searchPage(event)}>
           <input size="40" type="text" placeholder="Hae elokuvia..." onChange={event => setQuery(event.target.value)} />
-          <button style={{ margin: '10px'}} type="submit">Hae</button>
-        </Form>     
+          <button style={{ margin: '10px'}} type="submit">
+            <i className="bi bi-search" aria-hidden='true' />
+          </button>
+        </Form>
       </div>
     </div>
   )

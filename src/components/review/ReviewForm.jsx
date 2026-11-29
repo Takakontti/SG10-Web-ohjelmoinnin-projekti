@@ -5,7 +5,14 @@ import axios from 'axios'
 import { getStarIcon, STARS } from './reviewUtils'
 import './ReviewForm.css'
 
-function ReviewForm({ movieId, onSubmitted }) {
+function ReviewForm({
+  movieId,
+  movieTitle,
+  movieOriginalTitle,
+  moviePosterPath,
+  movieReleaseYear,
+  onSubmitted
+}) {
   const [comment, setComment] = useState('')
   const [rating, setRating] = useState(0)
   const [temporaryRating, setTemporaryRating] = useState(0)
@@ -50,6 +57,10 @@ function ReviewForm({ movieId, onSubmitted }) {
         stars: rating * 2,
         reviewText: comment,
         movieID: movieId,
+        movieTitle,
+        movieOriginalTitle,
+        moviePosterPath,
+        movieReleaseYear,
         groupID: selectedGroupId,
       })
       const selectedGroup = groups.find((group) => group.id === selectedGroupId)

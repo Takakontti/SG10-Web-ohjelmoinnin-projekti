@@ -18,13 +18,13 @@ const getUserGroups = async (userId) => {
   const result = await pool.query(
     `SELECT id, group_name AS name
 		 FROM movie_groups
-		 WHERE group_name = 'public'
+		 WHERE group_name = 'Julkinen'
 			 OR id IN (
 				 SELECT group_id
 				 FROM group_members
 				 WHERE user_id = $1
 			 )
-		 ORDER BY group_name = 'public' DESC, group_name`,
+		 ORDER BY group_name = 'Julkinen' DESC, group_name`,
     // ^ Tää järjestää ryhmät niin että public on aina ensinmäinen ja loput aakkosjärjestykseen.
     [userId]
   )
@@ -54,4 +54,20 @@ const createGroupMovieList = async (groupId, listName) => {
   return result.rows[0]
 }
 
-export { getGroupUsernames, getUserGroups, isGroupAdmin, createGroupMovieList }
+const createNewGroup = async (groupName, userId) => {
+  const result = await pool.query(
+    `WITH new_group AS (
+      INSERT INTO movie_groups (group_name)
+      VALUES ($1)
+      RETURNING id
+    )
+    INSERT INTO group_members (user_id, group_id, is_admin)
+    SELECT $2, new_group.id, 't'
+    FROM new_group`,
+    [groupName, userId]
+  )
+
+  return result.rows[0]
+}
+
+export { getGroupUsernames, getUserGroups, isGroupAdmin, createGroupMovieList, createNewGroup }

@@ -1,21 +1,15 @@
 import { useEffect, useState } from 'react'
 import './SearchResults.css'
 import axios from 'axios'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import NavBar from './NavBar'
 
 export default function SearchResults() {
   const [searchParams] = useSearchParams()
   const [searchData,setSearchData] = useState([])
-  const [loading,setLoading] = useState(true)
   const [lastPage,setLastPage] = useState(0)
   const [getPage,setGetPage] = useState(1)
-  const navigate = useNavigate()
-
-  const moviePage = (event,id) => {
-    event.preventDefault()
-    navigate(`/movie?id=${id}`)
-  }
+  const [error,setError] = useState('')
 
   useEffect(() =>{
     async function loadMovies() {
@@ -27,7 +21,7 @@ export default function SearchResults() {
           page: getPage,
           index: searchData.length || 0
         }})
-        
+
         const data = await response.data.data
         const movieListFlat = await data.movieList.flat()
         setLastPage(data.lastPage)
@@ -39,20 +33,28 @@ export default function SearchResults() {
             setSearchData((prevSearchData) => [...prevSearchData,...movieListFlat])
           }
         }
-      }finally{
-        setLoading(false)
+      }catch(err){
+        if(err.status === 404){
+          setError('Elokuvia ei löytynyt')
+        }
+        else setError('Jotain meni pieleen, yritä uudestaan myöhemmin')
+        setLastPage(1)
       }
     }
     loadMovies()
+    return
   },[getPage])
 
   const nextPage = () => {
     if(lastPage===getPage){
-      return
+      if(error === ''){
+        return(<p className='page-end'>Olet käynyt läpi kaikki hakutulokset.</p>)
+      }else{
+        return(<></>)
+      }
     }else{
       return(
         <button className='load-more-movie-cards' onClick={()=>{
-          setLoading(true)
           setGetPage(getPage + 1)
         }}>
           Hae lisää elokuvia
@@ -61,33 +63,44 @@ export default function SearchResults() {
     }
   }
 
-  if(loading===true){
-    return(<p>Haetaan elokuvia...</p>)
+  function errorHandler(){
+    if(error===''){
+      return <></>
+    }else{
+      return <p className='search-error-card'>{error}</p>
+    }
   }
+
   return (
     <>
-      <section className='search-foundation'>
+      <div className='search-foundation'>
         <NavBar />
-        <section className='search-container'>
+        <div className='search-container'>
           <h1>Hakutulokset:</h1>
+          {errorHandler()}
           <ul className='movie-card-container'>
             {searchData.map(
               (movie) => {
                 return(
                   <li className='movie-card' key={movie.id}>
-                    <div className='movie-card-title-box' onClick={(event) => {moviePage(event,movie.movieId)}}>
-                      <h2>{movie.title}</h2>
-                      <h3>{movie.original_title}</h3>
-                    </div>
-                    <p>{movie.overview}</p>
+                    <Link className='movie-card-content' to={`/movie?id=${movie.movieId}`}>
+                      <img src={movie.posterPath} alt="Movie poster" />
+                      <div className='movie-card-text-box'>
+                        <div className='movie-card-title-box'>
+                          <h2>{movie.title}</h2>
+                          <h3>{movie.originalTitle}{movie.releaseYear}</h3>
+                        </div>
+                        <p>{movie.overview}</p>
+                      </div>
+                    </Link>
                   </li> 
                 )
               }
             )}
           </ul>
           {nextPage()}
-        </section>
-      </section>
+        </div>
+      </div>
     </>
   )
 }

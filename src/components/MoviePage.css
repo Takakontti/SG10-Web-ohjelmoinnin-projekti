@@ -3,62 +3,160 @@
   display: inline-flex;
   justify-content: center;
   flex: 1;
+  min-height: 100vh;
 }
 
 .movie-container {
-  position: relative;
-  padding: 1.88rem;
+  position: unset;
+  padding: 1.875rem;
   background-color: var(--main-bg-color);
   width: 80rem;
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
   display: flex;
   border-radius: 5px;
   flex-direction: column;
-  box-shadow: 0 0 10px;
+  box-shadow: 0 0 10px var(--color-p-red);
   height: fit-content;
   margin-bottom: 6.25rem;
+  zoom: 0.9;
+}
+
+.movie-error-card{
+  height: fit-content;
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--error-color);
+  background-color: color-mix(in srgb, var(--error-color) 15%, var(--search-card-bg-color) 85%);
+  border-radius: 8px;
+  width: fit-content;
+  margin-left: auto; /*There is no justify self in flexboxes*/
+  margin-right: auto;
+  padding: 0.625rem;;
 }
 
 .movie-info-container {
   display: inline-flex;
-  flex-direction: row;
-  padding-bottom: 1.88rem;
-  justify-content: space-between;
-  gap: 1.88rem;
+  flex-direction: column;
+  padding: 1.875rem;
+  margin-bottom: 1.875rem;
+  gap: 1.875rem;
+  background-color: var(--search-card-bg-color);
+  border-radius: 8px;
+  min-width: fit-content;
+  zoom: 0.8;
 }
 
-.movie-image-container{
-  position: relative;
-}
-
-.movie-page-poster {
+.movie-info-container img {
   height: max-content;
   border-radius: 8px;
+  color: var(--main-h1-color);
 }
 
 .movie-text-container {
-  background-color: var(--search-card-bg-color);
-  border-radius: 8px;
-  padding: 1.88rem;
+  padding: 0;
   display: inline-flex;
   flex-direction: column;
   height: max-content;
+  width: 100%;
 }
 
-@media only screen and (max-width: 414px) {
-  .movie-container{
-    width: 80%;
-    zoom: 0.9;
-    position: initial;
+.movie-text-container h1{
+  background-color: var(--search-card-title-bg-color);
+  margin: 0;
+  padding-top: 1.875rem;
+  border-top-right-radius: 8px;
+  border-top-left-radius: 8px;
+  color: var(--main-h1-color);
+}
+
+.movie-text-container h2{
+  background-color: var(--search-card-title-bg-color);
+  margin: 0;
+  padding-top: 0.9375rem;
+  color: var(--main-h1-color);
+}
+
+.movie-text-container p{
+  background-color: var(--search-card-desc-bg-color);
+  margin: 0;
+  padding: 1.875rem;
+  padding-top: 0.9375rem;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  color: var(--main-h1-color);
+}
+
+#movie-studios{
+  background-color: var(--search-card-title-bg-color);
+  padding: 0.9375rem;
+  border-radius: 0;
+}
+
+.movie-review-container{
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+  align-items: center;
+}
+
+.movie-review-form-box{
+  padding: 1.875rem;
+  background-color: var(--search-card-bg-color);
+  height: min-content;
+  width: min-content;
+  border-radius: 8px;
+  zoom: 0.8;
+}
+
+.movie-genres{
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  padding: 0.9375rem;
+  padding-bottom: 0;
+  margin: 0;
+  background-color: var(--search-card-desc-bg-color);
+  gap: 0.9375rem;
+}
+
+.movie-genre-item p{
+  padding: 0.9375rem;
+  border-radius: 8px;
+  background-color: var(--search-card-title-bg-color);
+}
+
+/*.reviewList{ This will change after we add "friend" reviews to this page
+  width: 100%;
+  flex-direction: column-reverse;
+}*/
+
+@media (min-width: 450px){
+  .movie-container {
+    zoom: 1;
   }
 
   .movie-info-container {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row;
   }
 
-  .movie-page-tmdb-logo {
-    padding: 0;
-    left: 1rem;
-    bottom: 0;
+  .movie-review-container{
+    flex-direction: row;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1300px){
+  .movie-container{
+    position: relative;
+  }
+
+  .movie-info-container{
+    zoom: 1;
+  }
+
+  .movie-review-form-box{
+    zoom: 1;
   }
 }

@@ -1,8 +1,8 @@
 /*import { describe,it,expect,vi,beforeEach,afterEach } from 'vitest'
 
-vi.mock('axios'){
+vi.mock('axios',()=>{
   axios: vi.fn()
-}
+})
 
 import { searchMovie,getMovie } from '../../../api/models/movie'
 import axios from 'axios'
@@ -44,6 +44,8 @@ describe('searchMovie',()=>{
   })
 })*/
 
+
+// TEMP
 import { describe, expect, it } from 'vitest'
 
 describe('test suite sanity check', () => {
