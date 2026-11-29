@@ -42,7 +42,10 @@ nav {
 
   .nav-btn:hover {  
     transform: translateX(-12px); /* -12px to the left on hover */
-    box-shadow: var(--box-shadow-1);
-    border-color: #e77e3c; /* THIS NEEDS TO GO ASAP */
+    box-shadow: 0 0 10px var(--color-p-red);
+    border-color: var(--color-p-red);
+
+    /* box-shadow: var(--box-shadow-1);
+    border-color: var(--cool-color); /* Old colours but REALLY COOL */
   }
 }

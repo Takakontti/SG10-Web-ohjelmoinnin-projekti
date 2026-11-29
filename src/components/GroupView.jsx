@@ -30,6 +30,38 @@ export default function GroupView() {
     }
   }
 
+  /*function handleSwipe() {
+    // define the minimum distance to trigger the action
+    console.log('in swipe')
+    const minDistance = -389
+    const container = document.querySelector('.main-group-container')
+    const buttonParent = document.getElementById('button-parent')
+    const gButtons = document.getElementById('gBtn')
+    const participants = document.getElementById('participants')
+    const chat = document.getElementById('group-chat')
+    // get the distance the user swiped
+    const swipeDistance = container.scrollLeft - container.clientWidth;
+    console.log(swipeDistance)
+    if (swipeDistance <= -390) {
+      console.log('in left')
+      chat.style.visibility = 'hidden'
+      participants.style.display = 'none'
+      buttonParent.style.display = 'flex'
+      gButtons.style.display = 'flex'
+    } else if (swipeDistance > -230) {
+      console.log('in right')
+      chat.style.visibility = 'hidden'
+      buttonParent.style.display = 'none'
+      gButtons.style.display = 'none'
+      participants.style.display = 'flex'
+    } else {
+      buttonParent.style.display = 'none'
+      gButtons.style.display = 'none'
+      participants.style.display = 'none'
+      chat.style.visibility = 'visible'
+    }
+  }*/
+
   useEffect(() => {
     const loadGroups = async () => {
       try {
@@ -64,8 +96,8 @@ export default function GroupView() {
         
         <NavBar />
 
-        <div className='main-group-container'>
-          <div className='group-chat-button-container'>
+        <div className='main-group-container' /*onTouchEnd={handleSwipe}*/>
+          <div id='button-parent' className='action group-chat-button-container'>
             <button className="group-settings-btn" onClick={groupCreation}>
               <i className="bi bi-plus-lg" aria-hidden="true" />
             </button>
@@ -75,6 +107,7 @@ export default function GroupView() {
               {groups.map((group) => (
                 <button
                   key={group.id}
+                  id='gBtn'
                   className='group-select-btn'
                   onClick={() => groupNames(group.id)}
                   disabled={groupsLoading}
@@ -98,14 +131,16 @@ export default function GroupView() {
             </button>
           </div>
 
-          <div className='group-chat-section'>
+          <div className='filler'></div>
+          <div id='group-chat' className='group-chat-section'>
             <h1>{groupName}</h1>
             <div className='group-review-list'>
               {selectedGroupId === '' ? <p>Odotetaan</p> : <ReviewList groupId={selectedGroupId} />}
             </div>
           </div>
+          <div className='filler'></div>
 
-          <div className='group-chat-participants'>
+          <div id='participants' className='action group-chat-participants'>
             <h1>Jäsenet</h1>
             {selectedGroupId === '' ? <p>Odotetaan</p> : <GroupMembers groupId={selectedGroupId} />}
           </div>
