@@ -61,7 +61,7 @@ Yht 1h 50min
 
 # Viikko 47
 
-Yht 6h 35min
+Yht 14h
 
 ## 16.11.2026
 
@@ -83,10 +83,16 @@ Yht 5h 45min
 
 Yht 8h 15min
 
+# Viikko 48
+
+Yht 33h 35min
+
 ## 23.11.2026
 
 * Testidatan tekoa käsin 08:15-08:45
 * Katselmointi 09:30-10:00
+
+Yht 1h
 
 ## 24.11.2026
 
@@ -96,9 +102,13 @@ Yht 8h 15min
 * Elokuvien haun viimeistely 13:35-19:20
 * Elokuvien tiedot -sivun parannusta 19:20-20:20
 
+Yht 7h 40min
+
 ## 25.11.2026
 
 * Elokuvien tiedot -sivun parannusta 15:50-21:10
+
+Yht 5h 20min
 
 ## 26.11.2026
 
@@ -107,6 +117,8 @@ Yht 8h 15min
 * Elokuvien tiedot -sivun parannusta 11:50-12:50
 * Logon tekoa 15:15-18:25
 
+Yht 5h 40min
+
 ## 27.11.2026
 
 * Elokuva-backendin suorituskyvyn parantamista 14:40-16:30
@@ -114,9 +126,30 @@ Yht 8h 15min
 * Frontendin mobiilinäkymän parannusta 20:00-22:00
 * Elokuvien haun parantamista 22:00-22:40
 
+Yht 6h 30min
+
 ## 29.11.2026
 
 * CSS-parannuksia vähän kaikkialle 12:45-13:40
 * Error-handling parannuksia elokuvasivuille ja SQL-muutoksia 13:40-16:25
 * Käyttäjän ryhmien jäsenten arvostelujen näyttäminen 16:25-19:25
 * Sprint review 19:25-20:10
+
+Yht 7h 25min
+
+# Viikko 49
+
+Yht 30min
+
+## 30.11.2026
+
+* Scrum-taulun päivittäminen 12:15-12:45
+* Scrum-taulun päivittäminen 14:20-14:45
+* Sprint-planning 18:20-20:45
+
+Yht 30min
+
+## 1.12.2026
+
+* Käyttäjän yksityisten ryhmien elokuvien haku 14:30-16:00
+* Käyttäjän yksityisten ryhmien elokuvien haku 19:45-22:10
