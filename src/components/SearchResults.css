@@ -100,11 +100,16 @@
   max-width: max-content;
 }
 
-.error-card{
+.search-error-card{
   height: fit-content;
   margin: 0;
   font-size: 1.5rem;
   color: var(--error-color);
+  background-color: color-mix(in srgb, var(--error-color) 15%, var(--main-bg-color) 85%);
+  border-radius: 8px;
+  width: fit-content;
+  align-self: center;
+  padding: 0.625rem;;
 }
 
 .page-end{

@@ -117,3 +117,6 @@ Yht 8h 15min
 ## 29.11.2026
 
 * CSS-parannuksia vähän kaikkialle 12:45-13:40
+* Error-handling parannuksia elokuvasivuille ja SQL-muutoksia 13:40-16:25
+* Käyttäjän ryhmien jäsenten arvostelujen näyttäminen 16:25-19:25
+* Sprint review 19:25-20:10

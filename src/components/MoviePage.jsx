@@ -12,6 +12,7 @@ export default function MoviePage() {
     genres: [] 
   }) // Interesting syntax
   const [refreshProp,setRefreshProp] = useState(0)
+  const [error,setError] = useState('')
   const searchPhrase = searchParams.get('id') //64690
 
   useEffect(() =>{
@@ -24,37 +25,54 @@ export default function MoviePage() {
         const data = response.data
         setMovieData(data.movieDetails)
       }catch(err){
-        return <p>ERROR: {err}</p>
+        if(err.status === 404){
+          setError('Elokuvaa ei löytynyt')
+        }
+        else setError('Jotain meni pieleen, yritä uudestaan myöhemmin')
       }
     }
     loadMovies()
   },[])
+
+  function errorHandler(){
+    if(error === ''){
+      return (
+        <div className='movie-info-container'>
+          <img src={movieData.posterPath} alt="movie poster"/>
+          <div className="movie-text-container">
+            <h1>{movieData.title}</h1>
+            <h2>{movieData.originalTitle}{movieData.releaseYear}</h2>
+            <p id='movie-studios'>{movieData.studios}</p>
+            <ul className='movie-genres'>
+              {movieData.genres.map(
+                (genre,index) => {
+                  return(
+                    <li key={index} className='movie-genre-item'>
+                      <p>{genre}</p>
+                    </li>
+                  )
+                }
+              )}
+            </ul>
+            <p>{movieData.overview}</p>
+          </div>
+        </div>
+      )
+    }else{
+      return(
+        <div className='movie-info-container'>
+          <p className='movie-error-card'>{error}</p>
+        </div>
+      )
+    }
+  }
 
   return(
     <>
       <div className='movie-foundation'>
         <NavBar />
         <div className='movie-container'>
-          <div className='movie-info-container'>
-              <img src={movieData.posterPath} alt="movie poster"/>
-            <div className="movie-text-container">
-              <h1>{movieData.title}</h1>
-              <h2>{movieData.originalTitle}{movieData.releaseYear}</h2>
-              <p id='movie-studios'>{movieData.studios}</p>
-              <ul className='movie-genres'>
-                {movieData.genres.map(
-                  (genre,index) => {
-                    return(
-                      <li key={index} className='movie-genre-item'>
-                        <p>{genre}</p>
-                      </li>
-                    )
-                  }
-                )}
-              </ul>
-              <p>{movieData.overview}</p>
-            </div>
-          </div>
+          {errorHandler()}
           <div className='movie-review-container'>
             <div className='movie-review-form-box'>
               <ReviewForm
