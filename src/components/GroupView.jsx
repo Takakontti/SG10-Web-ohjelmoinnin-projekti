@@ -98,8 +98,8 @@ export default function GroupView() {
 
         <div className='main-group-container' /*onTouchEnd={handleSwipe}*/>
           <div id='button-parent' className='action group-chat-button-container'>
-            <button className="group-settings-btn" onClick={groupCreation}>
-              <i className="bi bi-plus-lg" aria-hidden="true" />
+            <button className="group-settings-btn" /*onClick={}*/>
+              <i className="bi bi-gear" aria-hidden="true" />
             </button>
             <div className='group-select-container'>
               {groupsError && <p className='group-error' role='alert'>{groupsError}</p>}
@@ -116,8 +116,11 @@ export default function GroupView() {
                 </button>
               ))}
             </div>
-          
 
+            <button title='Luo ryhmä' className="group-settings-btn" onClick={groupCreation}>
+              <i className="bi bi-plus-lg" aria-hidden="true" />
+            </button>
+          
             <button
               className="new-list-btn"
               type="button"
@@ -131,14 +134,12 @@ export default function GroupView() {
             </button>
           </div>
 
-          <div className='filler'></div>
           <div id='group-chat' className='group-chat-section'>
             <h1>{groupName}</h1>
             <div className='group-review-list'>
               {selectedGroupId === '' ? <p>Odotetaan</p> : <ReviewList groupId={selectedGroupId} />}
             </div>
           </div>
-          <div className='filler'></div>
 
           <div id='participants' className='action group-chat-participants'>
             <h1>Jäsenet</h1>

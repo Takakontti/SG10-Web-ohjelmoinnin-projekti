@@ -45,7 +45,11 @@ const NewGroup = async (req, res, next) => {
   const groupName = req.body.groupName
   const userId = req.user.id
 
-  if (/[@#$€%&*^¨~=¿;|§½+\\,/£{}()<>`´¸\[\]":]/.test(groupName)) {
+  if (!groupName.trim()) {
+    return res.status(422).json({ message: 'Ryhmän nimi vaaditaan.' })
+  }
+  
+  if (/[@#$€%&*^¨~=¿;|§½+\\,/£{}()<>`´¸[\]":]/.test(groupName)) {
     return res.status(422).json({ message: 'Sallitut erikoismerkit on = ! ? \' _ -' })
   }
 
