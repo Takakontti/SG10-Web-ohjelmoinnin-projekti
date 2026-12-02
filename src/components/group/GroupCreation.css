@@ -10,7 +10,6 @@
     width: 320px;
     max-width: 400px;
     padding: 30px;
-    zoom: 1.2;
     border-radius: 7px;
     border: var(--border-5);
     box-shadow: 0 0 10px var(--color-p-red);
@@ -24,7 +23,6 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 5px;
-    zoom: 1.1;
     width: 100%;
 }
 
@@ -75,6 +73,18 @@
     outline-offset: -2px;
 }
 
+.group-selection {
+    border: var(--border-5);
+    border-radius: 8px;
+    background-color: var(--main-bg-color);
+    width: 72%;
+}
+
+#select-group {
+    justify-content: flex-start;
+    gap: 10px;
+}
+
 @media (min-width: 850px) {
 
     .group-creation-form-group {
@@ -83,5 +93,9 @@
 
     .group-input {
         width: 100%;
+    }
+
+    .group-selection {
+        width: 80%;
     }
 }

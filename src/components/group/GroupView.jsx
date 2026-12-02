@@ -3,9 +3,11 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router'
 import axios from 'axios'
 import './GroupView.css'
-import NavBar from './NavBar'
-import ReviewList from './review/ReviewList'
+import NavBar from '../NavBar'
+import ReviewList from '../review/ReviewList'
 import GroupMembers from './GroupMembers'
+import GroupCreation from './GroupCreation'
+import AddUserToGroup from './AddUserToGroup'
 
 export default function GroupView() {
   const navigate = useNavigate()
@@ -16,10 +18,8 @@ export default function GroupView() {
   const [groupsLoading, setGroupsLoading] = useState(true)
   const [groupsError, setGroupsError] = useState('')
   const [groupName, setGroupName] = useState('')
-
-  const groupCreation = () => {
-    navigate('/GroupCreation')
-  }
+  const [creationPopUp, setCreationPopUp] = useState(false)
+  const [addUserPopUp, setAddUserPopUp] = useState(false)
 
   function groupNames(value) {
     const selectedGroup = groups.find((group) => group.id === value)
@@ -27,6 +27,26 @@ export default function GroupView() {
     if (selectedGroup) {
       setSelectedGroupId(selectedGroup.id)
       setGroupName(selectedGroup.name)
+    }
+  }
+
+  function showChatPopUps() {
+    if(creationPopUp && !addUserPopUp) {
+      return <GroupCreation showPopUp={creationPopUp} closePopUp={() => setCreationPopUp(false)} />
+    } 
+    else if (addUserPopUp && !creationPopUp) {
+      return <AddUserToGroup showPopUp={addUserPopUp} closePopUp={() => setAddUserPopUp(false)} groups={groups} />
+    } 
+    else {
+      if(creationPopUp || addUserPopUp) { // This is here so we can never set these values to true permanently. 
+        setAddUserPopUp(false)
+        setCreationPopUp(false) 
+      }
+
+      return (
+      <div className='group-review-list'>
+        {selectedGroupId === '' ? <p>Odotetaan</p> : <ReviewList groupId={selectedGroupId} />}
+      </div> )
     }
   }
 
@@ -88,17 +108,16 @@ export default function GroupView() {
     }
 
     loadGroups()
-  }, [requestedGroupId])
+  }, [requestedGroupId, creationPopUp, addUserPopUp])
 
   return(
     <>
       <div className='main-foundation'>
-        
         <NavBar />
 
         <div className='main-group-container' /*onTouchEnd={handleSwipe}*/>
           <div id='button-parent' className='action group-chat-button-container'>
-            <button className="group-settings-btn" /*onClick={}*/>
+            <button className="group-buttons" >
               <i className="bi bi-gear" aria-hidden="true" />
             </button>
             <div className='group-select-container'>
@@ -112,17 +131,18 @@ export default function GroupView() {
                   onClick={() => groupNames(group.id)}
                   disabled={groupsLoading}
                 >
-                  {Array.from(group.name)[0].toUpperCase()}
+                  {Array.from(group.name)[0].toUpperCase()} 
+                  {/* We could make this order by group creation date, tho that needs backend changes. Right now it looks kind of stupid as some newly created groups just appear in the middle of the list. */}
                 </button>
               ))}
             </div>
 
-            <button title='Luo ryhmä' className="group-settings-btn" onClick={groupCreation}>
+            <button title='Luo ryhmä' className="group-buttons" onClick={() => setCreationPopUp(true)}>
               <i className="bi bi-plus-lg" aria-hidden="true" />
             </button>
           
             <button
-              className="new-list-btn"
+              className="group-buttons"
               type="button"
               title="Luo lista"
               disabled={groupsLoading || !selectedGroupId}
@@ -136,14 +156,16 @@ export default function GroupView() {
 
           <div id='group-chat' className='group-chat-section'>
             <h1>{groupName}</h1>
-            <div className='group-review-list'>
-              {selectedGroupId === '' ? <p>Odotetaan</p> : <ReviewList groupId={selectedGroupId} />}
-            </div>
+            {showChatPopUps()}
           </div>
 
           <div id='participants' className='action group-chat-participants'>
             <h1>Jäsenet</h1>
             {selectedGroupId === '' ? <p>Odotetaan</p> : <GroupMembers groupId={selectedGroupId} />}
+
+            <button title='Lisää käyttäjiä ryhmään' id='new-user-button' className="group-buttons" onClick={() => setAddUserPopUp(true)} >
+              <i className="bi bi-plus-lg" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

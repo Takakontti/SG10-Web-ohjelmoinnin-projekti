@@ -200,3 +200,13 @@ Scrum 18:15 - 20:45
 A lot of small css and UI changes 15:00 - 19:00
 
 ~4h
+
+-----------------------------------------------------------------------------------------------------------------
+
+02/12
+
+Tidying up css 13:00 - 13:40
+
+Figured out popups, moved group components to their own folder and started on inviting users to groups 13:40 - 17:40
+
+Continuing invitations 19:00 - 21:30 (Requires some error handling etc, then its done)
