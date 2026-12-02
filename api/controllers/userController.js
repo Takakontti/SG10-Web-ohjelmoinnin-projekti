@@ -65,7 +65,7 @@ const login = async (req, res, next) => {
     if (!/[!@#$€£%&*,.?":+-]/.test(password)) {
       return res.status(422).json({ message: 'Password must contain at least one special character' })
     }
-    if (/[\^¨~¿;|§½\\/{}()<>`´¸\[\]]/.test(password)) {
+    if (/[\^¨~¿;|§½\\/{}()<>`´¸[\]]/.test(password)) {
       return res.status(422).json({ message: 'Password contains invalid special characters valid characters are: !@#$€£%&*,.?":+-' })
     }
 
