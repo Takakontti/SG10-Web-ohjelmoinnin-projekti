@@ -4,8 +4,7 @@ import { useNavigate } from 'react-router'
 import axios from 'axios'
 import './GroupCreation.css'
 
-function groupCreation({showPopUp, closePopUp}) {
-  const navigate = useNavigate()
+function GroupCreation({showPopUp, closePopUp}) {
   const [groupName, setGroupName] = useState('')
   const [isCreating, setIsCreating] = useState(false)
   const [errors, setErrors] = useState({})
@@ -71,7 +70,7 @@ function groupCreation({showPopUp, closePopUp}) {
             </Form.Group>
             <div className='group-create-buttons-container'>
               <Button className="group-create-buttons" onClick={closePopUp}>Takaisin</Button>
-              
+
               <Button variant="primary" type="submit" 
                 className="group-create-buttons"
                 onClick={() => {

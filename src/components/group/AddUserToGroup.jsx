@@ -33,7 +33,6 @@ function AddUserToGroup({showPopUp, closePopUp, groups}) {
         userName: userName,
         groupId: groupId
       })
-      console.log('Past axios')
       setSuccess({form: 'Käyttäjä on lisätty ryhmään!'})
     } catch (error) {
       setErrors({ form: error.response.data.message })
