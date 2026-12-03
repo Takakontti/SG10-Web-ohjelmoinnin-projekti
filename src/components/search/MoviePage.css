@@ -136,7 +136,7 @@
   background-color: var(--search-card-title-bg-color);
 }
 
-.search-back-button {
+.movie-back-button {
   display: flex;
   background: transparent;
   border: none;
@@ -150,7 +150,7 @@
   margin-bottom: 0.5rem;
 }
 
-.search-back-button:hover {
+.movie-back-button:hover {
   box-shadow: 0 0 10px var(--box-shadow-4);
 }
 

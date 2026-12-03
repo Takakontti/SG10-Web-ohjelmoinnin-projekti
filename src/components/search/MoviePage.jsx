@@ -126,7 +126,7 @@ export default function MoviePage() {
       <div className='movie-foundation'>
         <NavBar />
         <div className='movie-container'>
-          <button className='search-back-button' onClick={() => navigate(-1)}>
+          <button className='movie-back-button' onClick={() => navigate(-1)}>
             <i className='bi bi-arrow-left-square' aria-hidden='true' />
           </button>
           {errorHandler()}

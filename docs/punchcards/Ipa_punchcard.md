@@ -165,3 +165,4 @@ Yht 30min
 * ReviewForm CSS-muutoksia 19:55-23:25
 * Login ja register uudelleenohjauksen parantaminen 23:25-23:40
 * Takaisin-napin lisääminen hakusivuille 23:40-00:50
+* Pikkukorjauksia käyttöliittymään 00:50-01:30

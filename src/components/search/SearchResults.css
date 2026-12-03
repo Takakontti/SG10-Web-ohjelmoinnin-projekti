@@ -123,7 +123,7 @@
 
 .page-end{
   margin-top: 0;
-  margin-bottom: clamp(0rem,2.308vw,1875rem);
+  margin-bottom: clamp(0rem,2.308vw,1.875rem);
 }
 
 .search-back-button {
@@ -163,7 +163,6 @@
   }
 
   .movie-card-content img{
-    zoom: 1;
     min-width: 50%;
     border-bottom-left-radius: 8px;
     border-top-right-radius: 0px;
