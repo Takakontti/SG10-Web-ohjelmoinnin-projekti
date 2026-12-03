@@ -1,4 +1,3 @@
-import { Button, Form } from 'react-bootstrap'
 import { useNavigate } from 'react-router'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
@@ -78,11 +77,10 @@ function ReviewForm({
     <div className='review-form-container'>
       <h2 className='review-title'>Arvostele elokuva</h2>
       <form onSubmit={handleSubmit}>
-        <Form.Group className='mb-3' controlId='formBasicRating'>
-          <Form.Label>Tähdet:</Form.Label>
+        <div className='review-stars-box'>
+          <label className='form-label'>Tähdet:</label>
           <div
             className='star-rating'
-            role='group'
             onMouseLeave={() => setTemporaryRating(0)}
           >
             {STARS.map((star) => (
@@ -103,10 +101,10 @@ function ReviewForm({
               </span>
             ))}
           </div>
-        </Form.Group>
-        <Form.Group className='mb-3' controlId='formReviewGroup'>
-          <Form.Label>Ryhmä:</Form.Label>
-          <Form.Select
+        </div>
+        <div className='review-group-box'>
+          <label className='form-label'>Ryhmä:</label>
+          <select
             className='group-select'
             value={selectedGroupId}
             onChange={(event) => setSelectedGroupId(event.target.value)}
@@ -115,24 +113,23 @@ function ReviewForm({
             {!groupsLoading && groups.map((group) => (
               <option value={group.id} key={group.id}>{group.name}</option>
             ))}
-          </Form.Select>
-        </Form.Group>
-        <Form.Group className='mb-3 review-comment-group' controlId='formBasicComment'>
-          <Form.Label>Arvostelu:</Form.Label>
-          <Form.Control
-            as='textarea'
+          </select>
+        </div>
+        <div className='review-comment-box'>
+          <label className='form-label'>Arvostelu:</label>
+          <textarea
             className='rating-text'
             rows={5}
             placeholder='Kirjoita arvostelu...'
             value={comment}
             onChange={(e) => setComment(e.target.value)}
           />
-        </Form.Group>
+        </div>
         <div className='button-box'>
-          <Button className='review-buttons' onClick={() => navigate('/')}>Takaisin</Button>
-          <Button className='review-buttons' type='submit' disabled={isSubmitting || !movieId || !selectedGroupId}>
+          <button className='review-buttons' onClick={() => navigate(-1)}>Takaisin</button>
+          <button className='review-buttons' type='submit' disabled={isSubmitting || !movieId || !selectedGroupId}>
             {isSubmitting ? 'Lähetetään...' : 'Lähetä'}
-          </Button>
+          </button>
         </div>
         {!movieId && <p role='status'>Elokuvaa ei ole valittu. Avaa arvostelu elokuvan sivulta.</p>}
         {groupsError && <p className='submit-alert' role='alert'>{groupsError}</p>}

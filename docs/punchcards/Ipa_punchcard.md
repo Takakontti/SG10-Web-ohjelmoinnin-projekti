@@ -153,3 +153,14 @@ Yht 30min
 
 * Käyttäjän yksityisten ryhmien elokuvien haku 14:30-16:00
 * Käyttäjän yksityisten ryhmien elokuvien haku 19:45-22:10
+
+## 2.12.2026
+
+* Käyttäjän yksityisten ryhmien elokuvien hakutulosten näyttäminen 11:50-13:10
+* CSS-muutoksia 14:25-20:40
+
+## 3.12.2026
+
+* CSS-muutoksia 16:15-19:15
+* ReviewForm CSS-muutoksia 19:55-23:25
+* Login ja register uudelleenohjauksen parantaminen 23:25-

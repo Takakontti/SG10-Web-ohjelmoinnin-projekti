@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './SearchResults.css'
 import axios from 'axios'
 import { Link, useSearchParams } from 'react-router'
-import NavBar from './NavBar'
+import NavBar from '../NavBar'
 
 export default function SearchResults() {
   const [searchParams] = useSearchParams()
@@ -16,7 +16,7 @@ export default function SearchResults() {
       try{
         const searchPhrase = searchParams.get('query')
         
-        const response = await axios.get(`/api/movie/search`,{ params: {
+        const response = await axios.get('/api/movie/search',{ params: {
           query: searchPhrase,
           page: getPage,
           index: searchData.length || 0
@@ -84,7 +84,7 @@ export default function SearchResults() {
                 return(
                   <li className='movie-card' key={movie.id}>
                     <Link className='movie-card-content' to={`/movie?id=${movie.movieId}`}>
-                      <img src={movie.posterPath} alt="Movie poster" />
+                      <img src={movie.posterPath} alt={`${movie.title} poster`} />
                       <div className='movie-card-text-box'>
                         <div className='movie-card-title-box'>
                           <h2>{movie.title}</h2>

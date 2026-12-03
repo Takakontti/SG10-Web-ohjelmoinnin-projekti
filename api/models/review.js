@@ -72,7 +72,7 @@ export {
   showGroupReviews
 }
 
-export const getAllUserGroupReviews = async (userID,movieID) => {
+export const showAllUserGroupReviews = async (userID,movieID) => {
   const result = await pool.query(
     `WITH review_creators AS (
       	SELECT users.id, users.username
