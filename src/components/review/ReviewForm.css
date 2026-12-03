@@ -11,14 +11,11 @@
   text-align: center;
 }
 
-.button-box {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 0.5rem;
-}
-
-.review-buttons {
-  width: 48%;
+.review-button {
+  margin-top: 0.5rem;
+  width: 70%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .form-label {

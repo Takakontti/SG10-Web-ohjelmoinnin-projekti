@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './SearchResults.css'
 import axios from 'axios'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useSearchParams, useNavigate } from 'react-router'
 import NavBar from '../NavBar'
 
 export default function SearchResults() {
@@ -10,6 +10,7 @@ export default function SearchResults() {
   const [lastPage,setLastPage] = useState(0)
   const [getPage,setGetPage] = useState(1)
   const [error,setError] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() =>{
     async function loadMovies() {
@@ -76,7 +77,12 @@ export default function SearchResults() {
       <div className='search-foundation'>
         <NavBar />
         <div className='search-container'>
-          <h1>Hakutulokset:</h1>
+          <div className='search-title-container'>
+            <button className='search-back-button' onClick={() => navigate(-1)}>
+              <i className='bi bi-arrow-left-square' aria-hidden='true' />
+            </button>
+            <h1>Hakutulokset:</h1>
+          </div>
           {errorHandler()}
           <ul className='movie-card-container'>
             {searchData.map(

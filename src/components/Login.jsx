@@ -26,10 +26,6 @@ function Login() {
     return () => clearTimeout(redirectTimer.current) 
   }, [])
 
-  const mainPage = () => {
-    navigate('/')
-  }
-
   const validateForm = () => {
     const newErrors = {}
     if (!username.trim()) newErrors.username = 'Käyttäjätunnus tai sähköposti vaaditaan.'
@@ -52,7 +48,7 @@ function Login() {
 
       setSuccess({form: 'Kirjautuminen onnistui! Sinut uudelleenohjataan 3 sekunnin päästä'})
       redirectTimer.current = setTimeout(() => {
-        navigate('/', { state: { loginSuccess: true }, replace: true })
+        navigate(-1, { state: { loginSuccess: true }, replace: true })
       }, 3000)
     } catch {
       setErrors({ form: 'Kirjautuminen epäonnistui. Tarkista käyttäjätunnus ja salasana.' })
@@ -64,9 +60,9 @@ function Login() {
   return (
     <div className="login-wrapper">
       <div className="login-form-container">
-      <Button className='back-button' onClick={mainPage}>
-        <i className='bi bi-arrow-left-square' aria-hidden='true' />
-      </Button>
+        <Button className='back-button' onClick={() => navigate(-1)}>
+          <i className='bi bi-arrow-left-square' aria-hidden='true' />
+        </Button>
         <h2 className="login-title">Kirjaudu sisään</h2>
         <Form onSubmit={handleSubmit}>
           {errors.form && <Alert className='login-error' variant="danger" role="alert">{errors.form}</Alert>}

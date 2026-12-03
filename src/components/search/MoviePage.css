@@ -136,6 +136,24 @@
   background-color: var(--search-card-title-bg-color);
 }
 
+.search-back-button {
+  display: flex;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--test-colour-rusty-red);
+  padding: 0;
+  line-height: 26px;
+  border-radius: 2px;
+  width: fit-content;
+  height: fit-content;
+  margin-bottom: 0.5rem;
+}
+
+.search-back-button:hover {
+  box-shadow: 0 0 10px var(--box-shadow-4);
+}
+
 @media (min-width: 550px){
   .movie-info-container {
     flex-direction: row;

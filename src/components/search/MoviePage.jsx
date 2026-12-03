@@ -1,6 +1,6 @@
 import { useEffect,useState } from 'react'
 import axios from 'axios'
-import { useSearchParams } from 'react-router'
+import { useSearchParams, useNavigate } from 'react-router'
 import './MoviePage.css'
 import ReviewForm from '../review/ReviewForm.jsx'
 import MovieReviewList from '../review/MovieReviewList.jsx'
@@ -16,6 +16,7 @@ export default function MoviePage() {
   const [error,setError] = useState('')
   const [groupIDs,setGroupIDs] = useState('')
   const movieSearchPhrase = searchParams.get('id') //64690
+  const navigate = useNavigate()
 
   useEffect(() =>{
     async function loadMovies() {
@@ -125,6 +126,9 @@ export default function MoviePage() {
       <div className='movie-foundation'>
         <NavBar />
         <div className='movie-container'>
+          <button className='search-back-button' onClick={() => navigate(-1)}>
+            <i className='bi bi-arrow-left-square' aria-hidden='true' />
+          </button>
           {errorHandler()}
           {handlePublicUser()}
         </div>

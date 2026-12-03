@@ -1,6 +1,6 @@
 import { Form, Button, Alert } from 'react-bootstrap'
 import { useNavigate } from 'react-router'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import axios from 'axios'
 import './Register.css'
 
@@ -18,6 +18,7 @@ function Register() {
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [success, setSuccess] = useState ({})
+  const redirectTimer = useRef(null)
 
   const navigate = useNavigate()
 
@@ -34,6 +35,10 @@ function Register() {
     return newErrors
   }
 
+  useEffect(() => {
+    return () => clearTimeout(redirectTimer.current)
+  }, [])
+
   const handleSubmit = async (event) => {
     event.preventDefault()
     const formErrors = validateForm()
@@ -46,11 +51,10 @@ function Register() {
     setIsSubmitting(true)
     try {
       await RegisterPost(email, username, password)
-      function redirect(){
-        navigate('/Authentication/Login', { state: { RegisterSuccess: true }, replace: true })
-      }
+      redirectTimer.current = setTimeout(()=>{
+        navigate(-1, { state: { RegisterSuccess: true }, replace: true })
+      },3000)
       setSuccess({form: 'Rekisteröinti onnistui! Sinut uudelleenohjataan 3 sekunnin päästä'})
-      setTimeout(redirect,3000)
     } catch(error) {
       const errmesg = error.response.data.message
 
@@ -85,7 +89,7 @@ function Register() {
   return (
     <div className="register-wrapper">
       <div className="register-form-container">
-        <Button className='back-button' onClick={() => navigate('/authentication/login')}>
+        <Button className='back-button' onClick={() => navigate(-1)}>
           <i className='bi bi-arrow-left-square' aria-hidden='true' />
         </Button>
         <h2 className="register-title">Rekisteröidy</h2>

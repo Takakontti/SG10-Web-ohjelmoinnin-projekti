@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 import { getStarIcon, STARS } from './reviewUtils'
@@ -23,7 +22,6 @@ function ReviewForm({
   const [groupsLoading, setGroupsLoading] = useState(true)
   const [groupsError, setGroupsError] = useState('')
   const visualRating = temporaryRating || rating
-  const navigate = useNavigate()
 
   useEffect(() => {
     const loadGroups = async () => {
@@ -125,12 +123,9 @@ function ReviewForm({
             onChange={(e) => setComment(e.target.value)}
           />
         </div>
-        <div className='button-box'>
-          <button className='review-buttons' onClick={() => navigate(-1)}>Takaisin</button>
-          <button className='review-buttons' type='submit' disabled={isSubmitting || !movieId || !selectedGroupId}>
-            {isSubmitting ? 'Lähetetään...' : 'Lähetä'}
-          </button>
-        </div>
+        <button className='review-button' type='submit' disabled={isSubmitting || !movieId || !selectedGroupId}>
+          {isSubmitting ? 'Lähetetään...' : 'Lähetä'}
+        </button>
         {!movieId && <p role='status'>Elokuvaa ei ole valittu. Avaa arvostelu elokuvan sivulta.</p>}
         {groupsError && <p className='submit-alert' role='alert'>{groupsError}</p>}
         {submitError && <p className='submit-alert' role='alert'>{submitError}</p>}
