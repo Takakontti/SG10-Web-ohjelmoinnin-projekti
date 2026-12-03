@@ -1,11 +1,22 @@
 .main-group-container {
   display: flex;
-  position: relative;
-  width: 80rem;
-  padding: 30px;
+  position: unset;
+  margin-bottom: 2rem;
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+  width: 100%;
+  max-height: 60vh;
+  padding: 1.875rem;
+  overflow: auto;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
   border-radius: 5px;
   box-shadow: 0 0 10px var(--color-p-red);
   background-color: var(--main-bg-color);
+}
+
+.main-group-container::-webkit-scrollbar {
+  display: none;
 }
 
 .main-group-container h1 {
@@ -13,42 +24,32 @@
   margin-top: 0;
 }
 
-.group-chat-button-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
 .group-chat-section {
   display: flex;
   flex-direction: column;
+  scroll-snap-align: center;
+  min-width: 100%;
   flex-grow: 2;
   padding: 10px;
 }
 
+.action {
+  min-width: 50%;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+}
+
 .group-review-list {
   width: 100%;
-  height: 55rem;
+  height: 100%;
   overflow: hidden; /* No more magic */
 }
 
 .group-review-list [data-item-index] {
   padding-bottom: 1rem;
-}
-
-.group-settings-btn,
-.new-list-btn {
-  display: flex;
-  place-content: center center;
-  align-items: center;
-  width: 3rem;
-  height: 3rem;
-  color: var(--nav-button-icon-color);
-  border: var(--border-5);
-  background-color: var(--group-button-bg);
-  cursor: pointer;
-  margin-bottom: 8px;
-  font-size: large;
 }
 
 .group-chat-participants {
@@ -86,7 +87,7 @@
   direction: rtl;
   gap: 0.5rem;
   flex-grow: 1;
-  max-height: 55rem; /* Tarvitaan koska ryhmä sivu skaalaa itsensä muuten isommaksi. */
+  height: 100%;
   width: 100%;
   box-sizing: border-box;
   padding-left: 0.5rem;
@@ -112,8 +113,77 @@
   font-weight: 600;
 }
 
-@media only screen and (max-width: 414px) {
+.group-chat-button-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.group-buttons {
+  display: flex;
+  place-content: center center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--nav-button-icon-color);
+  border: var(--border-5);
+  background-color: var(--group-button-bg);
+  cursor: pointer;
+  margin-bottom: 8px;
+  font-size: large;
+}
+
+#new-user-button {
+  position: absolute;
+  bottom: -0.5rem;
+  width: 100%;
+}
+
+/*
+#list-button {
+
+}
+
+#settings-button {
+
+}
+
+#new-group-button {
+
+}
+*/
+
+.action,
+.group-chat-button-container,
+.new-list-btn,
+.group-select-btn,
+.group-select-container,
+.group-btns,
+.group-chat-participants,
+.group-participant-list {
+  position: sticky;
+}
+
+@media (min-width: 1300px) {
   .main-group-container{
-    width: 100%;
+    width: 80rem;
+    margin-right: 5rem;
+    max-height: 71vh;
+    position: relative;
+  }
+
+  .action,
+  .group-chat-section {
+    min-width: 0%;
+  }
+
+  .action,
+  .group-chat-button-container,
+  .new-list-btn,
+  .group-select-btn,
+  .group-select-container,
+  .group-settings-btn,
+  .group-chat-participants,
+  .group-participant-list {
+    position: none;
   }
 }

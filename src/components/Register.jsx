@@ -31,7 +31,7 @@ function Register() {
     if (newErrors.email || newErrors.username || newErrors.password) return newErrors
     if (!/[!@#$€£%&*,.?":+-]/.test(password)) newErrors.form = 'Salasanan täytyy sisältää vähintään yksi erikoismerkki'
     if (password.length < 8 && password.length !== 0) newErrors.form = 'Salasanan pitää olla vähintään 8 merkkiä pitkä.'
-    if (/[\^¨~¿;|§½\\/{}()<>`´¸\[\]]/.test(password)) newErrors.form = 'Sallitut erikoismerkit ovat: !@#$€£%&*,.?":+-'
+    if (/[\^¨~¿;|§½\\/{}()<>`´¸[\]]/.test(password)) newErrors.form = 'Sallitut erikoismerkit ovat: !@#$€£%&*,.?":+-'
     return newErrors
   }
 

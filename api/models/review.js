@@ -2,13 +2,13 @@ import { pool } from './db.js'
 
 // Tää näyttää tyhmältä mutta javascript ottaa tässä annetun arvon vain jos groupID on undefined.
 const createReview = async (
-  user,
-  stars,
-  review,
-  movie,
-  movieMetadata,
-  groupID = '10000000-0000-8000-b000-000000000000'
-) => { 
+    user,
+    stars,
+    review,
+    movie,
+    movieMetadata,
+    groupID = '10000000-0000-8000-b000-000000000000'
+  ) => { 
     const result = await pool.query(
       `INSERT INTO reviews(
         user_id,

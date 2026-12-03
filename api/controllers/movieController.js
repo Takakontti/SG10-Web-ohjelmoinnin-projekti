@@ -138,7 +138,7 @@ export const getMovieById = async (req,res,next) => {
       }
     }
 
-    const prodCompanies = 'Tuotantoyhtiö(t): ' + getProdCompanies().join(", ")
+    const prodCompanies = 'Tuotantoyhtiö(t): ' + getProdCompanies().join(', ')
 
 
     function resolvePosterPath(){
