@@ -54,7 +54,7 @@ const createGroupMovieList = async (groupId, listName) => {
   return result.rows[0]
 }
 
-const createNewGroup = async (groupName, userId) => {
+const makeNewGroup = async (groupName, userId) => {
   const result = await pool.query(
     `WITH new_group AS (
       INSERT INTO movie_groups (group_name)
@@ -84,4 +84,4 @@ const inviteNewUser = async (userName, groupId) => { // WITH * AS makes a tempor
   return result.rows[0] // Tweaks needed on this to check if user exists.
 }
 
-export { getGroupUsernames, getUserGroups, isGroupAdmin, createGroupMovieList, createNewGroup, inviteNewUser }
+export { getGroupUsernames, getUserGroups, isGroupAdmin, createGroupMovieList, makeNewGroup, inviteNewUser }

@@ -1,4 +1,4 @@
-import { getGroupUsernames, getUserGroups, createGroupMovieList, createNewGroup, inviteNewUser } from '../models/group.js'
+import { getGroupUsernames, getUserGroups, createGroupMovieList, makeNewGroup, inviteNewUser } from '../models/group.js'
 import * as uuid from 'uuid'
 
 const getGroupUsers = async (req, res, next) => {
@@ -41,7 +41,7 @@ const createMovieList = async (req, res, next) => {
   }
 }
 
-const NewGroup = async (req, res, next) => {
+const createNewGroup = async (req, res, next) => {
   const groupName = req.body.groupName
   const userId = req.user.id
 
@@ -54,7 +54,7 @@ const NewGroup = async (req, res, next) => {
   }
 
   try {
-    const result = await createNewGroup(groupName, userId)
+    const result = await makeNewGroup(groupName, userId)
 
     return res.status(201).json({ message: 'Group created successfully', result })
   } catch (error) {
@@ -90,4 +90,4 @@ const inviteUser = async (req, res, next) => {
   }
 }
 
-export { getGroupUsers, getAvailableGroups, createMovieList, NewGroup, inviteUser }
+export { getGroupUsers, getAvailableGroups, createMovieList, createNewGroup, inviteUser }
