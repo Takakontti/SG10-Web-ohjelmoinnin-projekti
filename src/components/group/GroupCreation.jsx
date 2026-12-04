@@ -4,16 +4,13 @@ import { useNavigate } from 'react-router'
 import axios from 'axios'
 import './GroupCreation.css'
 
-function GroupCreation() {
-  const navigate = useNavigate()
+function GroupCreation({showPopUp, closePopUp}) {
   const [groupName, setGroupName] = useState('')
   const [isCreating, setIsCreating] = useState(false)
   const [errors, setErrors] = useState({})
   const [success, setSuccess] = useState ({})
 
-  const groupPage = () => {
-    navigate('/GroupView')
-  }
+  if(!showPopUp) {return <></>}
 
   const validateForm = () => {
     const newErrors = {}
@@ -72,7 +69,8 @@ function GroupCreation() {
                 }} />
             </Form.Group>
             <div className='group-create-buttons-container'>
-              <Button className="group-create-buttons" onClick={groupPage}>Takaisin</Button>
+              <Button className="group-create-buttons" onClick={closePopUp}>Takaisin</Button>
+
               <Button variant="primary" type="submit" 
                 className="group-create-buttons"
                 onClick={() => {
@@ -80,7 +78,7 @@ function GroupCreation() {
                   setSuccess((success) => ({ ...success, form: undefined }))
                 }}
                 disabled={isCreating}>
-                {isCreating ? 'Luodaan...' : 'Luo Ryhmä'}
+                  {isCreating ? 'Luodaan...' : 'Luo Ryhmä'}
               </Button>
             </div>
           </Form>

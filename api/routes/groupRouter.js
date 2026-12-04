@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { getGroupUsers, getAvailableGroups, createMovieList, NewGroup } from '../controllers/groupController.js'
+import { getGroupUsers, getAvailableGroups, createMovieList, NewGroup, inviteUser } from '../controllers/groupController.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireGroupAdmin } from '../middleware/requireGroupAdmin.js'
 import { requireGroupMember } from '../middleware/requireGroupMember.js'
@@ -18,5 +18,7 @@ router.get('/user-groups', requireAuth, getAvailableGroups)
 router.post('/:groupId/lists/create', requireAuth, requireGroupAdmin, createMovieList)
 
 router.post('/new-group', requireAuth, NewGroup)
+
+router.post('/invite-into-group', requireAuth, inviteUser)
 
 export default router

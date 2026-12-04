@@ -1,25 +1,39 @@
 header {
   display: flex;
-  align-items: end;
-  flex-direction: column;
-  max-height: 6.25rem;
+  justify-content: space-between;
+  height: fit-content;
   width: 100%;
 }
 
-.profile_button {
-  border-radius: 50%;
-  width: 5rem;
-  height: 5rem;
-  margin: 0.63rem;
-  border: var(--border-1);
-  cursor: pointer;
+.service-logo {
   display: flex;
+  height: 4rem;
+  width: 4rem;
+  margin: 0.625rem;
+  border-radius: 50%;
+  border: var(--border-1);
   align-items: center;
   justify-content: center;
 }
 
+.service-logo img {
+  height: 80%;
+  width: 80%;
+}
+
+.profile_button {
+  border-radius: 50%;
+  width: 4rem;
+  height: 4rem;
+  margin: 0.625rem;
+  border: var(--border-1);
+  cursor: pointer;
+  display: flex;
+  padding: 0.125rem;
+  place-content: center center;
+}
+
 .profile_button i {
-  font-size: 60px;
+  font-size: 3rem;
   color: var(--nav-button-icon-color);
-  padding-bottom: 10%;
 }

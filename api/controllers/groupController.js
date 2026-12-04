@@ -1,4 +1,4 @@
-import { getGroupUsernames, getUserGroups, createGroupMovieList, createNewGroup } from '../models/group.js'
+import { getGroupUsernames, getUserGroups, createGroupMovieList, createNewGroup, inviteNewUser } from '../models/group.js'
 import * as uuid from 'uuid'
 
 const getGroupUsers = async (req, res, next) => {
@@ -45,6 +45,10 @@ const NewGroup = async (req, res, next) => {
   const groupName = req.body.groupName
   const userId = req.user.id
 
+  if (!groupName.trim()) {
+    return res.status(422).json({ message: 'Ryhmän nimi vaaditaan.' })
+  }
+  
   if (/[@#$€%&*^¨~=¿;|§½+\\,/£{}()<>`´¸[\]":]/.test(groupName)) {
     return res.status(422).json({ message: 'Sallitut erikoismerkit on = ! ? \' _ -' })
   }
@@ -62,4 +66,28 @@ const NewGroup = async (req, res, next) => {
   }
 }
 
-export { getGroupUsers, getAvailableGroups, createMovieList, NewGroup }
+const inviteUser = async (req, res, next) => {
+  const groupId = req.body.groupId
+  const userName = req.body.userName
+
+  if (!userName.trim()) {
+    return res.status(422).json({ message: 'Käyttäjän nimi vaaditaan.' })
+  }
+
+  if (!groupId.trim()) {
+    return res.status(422).json({ message: 'Ryhmä vaaditaan.' })
+  }
+
+  try {
+    const result = await inviteNewUser(userName, groupId)
+    return res.status(201).json({ message: 'User invited successfully', result })
+  } catch (error) {
+    // ? detailissa katsoo että onko se undefined vaikko ei
+    if(error.detail?.includes('already exists')){
+      return res.status(409).json({ message: 'Ryhmän nimi on jo käytössä' })
+    }
+    next(error)
+  }
+}
+
+export { getGroupUsers, getAvailableGroups, createMovieList, NewGroup, inviteUser }

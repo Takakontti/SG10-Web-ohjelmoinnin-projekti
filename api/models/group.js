@@ -84,4 +84,18 @@ const createNewGroup = async (groupName, userId) => {
   return result.rows[0]
 }
 
-export { getGroupUsernames, getUserGroups, isGroupAdmin, isGroupMember, createGroupMovieList, createNewGroup }
+const inviteNewUser = async (userName, groupId) => { // WITH * AS makes a temporary table with only the id from our query, no need for complicated join statements.
+  const result = await pool.query(
+    `WITH get_user_id AS (
+      SELECT id FROM users WHERE username = $1
+    )
+    INSERT INTO group_members (user_id, group_id, is_admin)
+    SELECT u.id, $2, 'f'
+    FROM get_user_id u`,
+    [userName, groupId]
+  )
+
+  return result.rows[0] // Tweaks needed on this to check if user exists.
+}
+
+export { getGroupUsernames, getUserGroups, isGroupAdmin, isGroupMember, createGroupMovieList, createNewGroup, inviteNewUser }
