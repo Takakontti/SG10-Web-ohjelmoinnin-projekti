@@ -43,6 +43,20 @@ const isGroupAdmin = async (groupId, userId) => {
   return result.rowCount > 0
 }
 
+const isGroupMember = async (groupId, userId) => {
+  const result = await pool.query(
+    `SELECT 1
+		 FROM group_members AS member
+		 JOIN movie_groups AS groups ON groups.id = member.group_id
+		 WHERE member.group_id = $1
+			 AND member.user_id = $2
+			 AND groups.id <> '10000000-0000-8000-b000-000000000000'::uuid`,
+    [groupId, userId]
+  )
+
+  return result.rowCount > 0
+}
+
 const createGroupMovieList = async (groupId, listName) => {
   const result = await pool.query(
     `INSERT INTO movie_lists (group_id, list_name)
@@ -70,4 +84,4 @@ const createNewGroup = async (groupName, userId) => {
   return result.rows[0]
 }
 
-export { getGroupUsernames, getUserGroups, isGroupAdmin, createGroupMovieList, createNewGroup }
+export { getGroupUsernames, getUserGroups, isGroupAdmin, isGroupMember, createGroupMovieList, createNewGroup }

@@ -1,4 +1,4 @@
-drop table if exists users, movie_groups, reviews, group_members, movie_lists, movie_list_items;
+drop table if exists messages, users, movie_groups, reviews, group_members, movie_lists, movie_list_items;
 
 create table users(
 	id UUID primary key default gen_random_uuid(),
@@ -17,6 +17,16 @@ create table group_members(
 	user_id UUID references users(id) on delete cascade,
 	group_id UUID references movie_groups(id) on delete cascade,
 	is_admin BOOLEAN not null default FALSE
+);
+
+create table messages(
+	id UUID primary key default gen_random_uuid(),
+	group_id UUID not null references movie_groups(id) on delete cascade,
+	user_id UUID references users(id) on delete set null,
+	message TEXT not null check (length(message) > 0),
+	created_at TIMESTAMPTZ not null default current_timestamp,
+	constraint messages_not_public_group
+		check (group_id <> '10000000-0000-8000-b000-000000000000'::uuid)
 );
 
 create table movie_lists(
@@ -223,6 +233,7 @@ insert into group_members(user_id,group_id,is_admin) values
 	('a0000001-0000-8000-b000-000000000018','a1b2c3d4-0020-8a00-b000-000000000020',false),
 	('a0000001-0000-8000-b000-000000000007','a1b2c3d4-0023-8a00-b000-000000000023',false),
 	('a0000001-0000-8000-b000-000000000023','a1b2c3d4-0013-8a00-b000-000000000013',false),
-	('00000000-0000-8000-b000-100000000000','a1b2c3d4-0006-8a00-b000-000000000006',false);
+	('00000000-0000-8000-b000-100000000000','a1b2c3d4-0006-8a00-b000-000000000006',true);
+	
 
 -- AI generated test data ends here

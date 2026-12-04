@@ -125,7 +125,7 @@ function ReviewForm({
             rows={5}
             placeholder='Kirjoita arvostelu...'
             value={comment}
-            onChange={(e) => setComment(e.target.value)}
+            onChange={(event) => setComment(event.target.value)}
           />
         </Form.Group>
         <div className='button-box'>

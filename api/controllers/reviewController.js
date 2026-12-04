@@ -19,7 +19,7 @@ const postReview = async (req, res, next) => {
         title: movieTitle || `Elokuva ${movieID}`,
         originalTitle: movieOriginalTitle || null,
         posterPath: moviePosterPath || null,
-        releaseYear: movieReleaseYear
+        releaseYear: movieReleaseYear || null
       }, groupID || undefined)
       return res.status(201).json({ message: 'Review created successfully' })
     }
