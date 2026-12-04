@@ -2,8 +2,14 @@ import { Router } from 'express'
 import { getGroupUsers, getAvailableGroups, createMovieList, NewGroup, inviteUser } from '../controllers/groupController.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireGroupAdmin } from '../middleware/requireGroupAdmin.js'
+import { requireGroupMember } from '../middleware/requireGroupMember.js'
+import { getMessageList, postMessage } from '../controllers/messageController.js'
 
 const router = Router()
+
+router.get('/:groupId/messages', requireAuth, requireGroupMember, getMessageList)
+
+router.post('/:groupId/messages', requireAuth, requireGroupMember, postMessage)
 
 router.get('/:groupId/users', getGroupUsers)
 
