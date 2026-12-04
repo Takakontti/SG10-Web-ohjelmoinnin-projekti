@@ -79,12 +79,11 @@ const inviteUser = async (req, res, next) => {
     return res.status(422).json({ message: 'Ryhmä vaaditaan.' })
   }
 
-  const checkUser = await checkForExistingUser(userName, userName) //Double username here to allow inviting people with email as well.
-  if (!checkUser.rows[0]){
+  const userId = await getIdByUser(userName)
+  if (!userId){
     return res.status(409).json({ message: 'Käyttäjää ei löydy' })
   }
 
-  const userId = await getIdByUser(userName)
   const checkMemberStatus = await isGroupMember(groupId, userId)
   if (checkMemberStatus) {
     return res.status(409).json({ message: 'Käyttäjä on jo ryhmässä' })
