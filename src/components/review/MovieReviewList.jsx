@@ -26,27 +26,30 @@ function MovieReviewList({ movieId, refreshProp }) {
   }, [movieId, refreshProp])
 
   return (
-    <ul className='movie-review-list'>
-      {reviews.map((review) => {
-        const reviewRating = review.stars / 2
+    <div className='movie-review-list-container'>
+      <h2 className='movie-review-list-title'>Julkiset arvostelut</h2>
+      <ul className='movie-review-list'>
+        {reviews.map((review) => {
+          const reviewRating = review.stars / 2
 
-        return (
-          <li className='movie-review' key={`${review.user_id}-${review.posted_date}`}>
-            <h2>{review.username || 'Käyttäjä'}</h2>
-            <div className='movie-review-stars' role='img'>
-              {STARS.map((star) => (
-                <i
-                  className={`bi ${getStarIcon(reviewRating, star)} star-rating-icon`}
-                  key={star}
-                  aria-hidden='true'
-                />
-              ))}
-            </div>
-            <p>{review.review}</p>
-          </li>
-        )
-      })}
-    </ul>
+          return (
+            <li className='movie-review' key={`${review.user_id}-${review.posted_date}`}>
+              <h2>{review.username || 'Käyttäjä'}</h2>
+              <div className='movie-review-stars' role='img'>
+                {STARS.map((star) => (
+                  <i
+                    className={`bi ${getStarIcon(reviewRating, star)} star-rating-icon`}
+                    key={star}
+                    aria-hidden='true'
+                  />
+                ))}
+              </div>
+              <pre>{String(review.review)}</pre>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 

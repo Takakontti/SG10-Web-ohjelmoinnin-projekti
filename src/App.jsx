@@ -7,11 +7,11 @@ import FrontPage from './FrontPage'
 import AboutBar from './components/AboutBar'
 import Register from './components/Register'
 import Login from './components/Login'
-import SearchResults from './components/SearchResults'
 import GroupView from './components/group/GroupView'
+import SearchResults from './components/search/SearchResults'
 import CreateMovieList from './components/CreateMovieList'
 import Review from './components/review/Review'
-import MoviePage from './components/MoviePage'
+import MoviePage from './components/search/MoviePage'
 import TopBar from './components/TopBar'
 
 function App() {

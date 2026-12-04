@@ -8,7 +8,7 @@
 
 .movie-container {
   position: unset;
-  padding: 1.875rem;
+  padding: clamp(0rem,2.308vw,1.875rem);
   background-color: var(--main-bg-color);
   width: 80rem;
   margin-left: 0.75rem;
@@ -19,7 +19,6 @@
   box-shadow: 0 0 10px var(--color-p-red);
   height: fit-content;
   margin-bottom: 6.25rem;
-  zoom: 0.9;
 }
 
 .movie-error-card{
@@ -38,17 +37,19 @@
 .movie-info-container {
   display: inline-flex;
   flex-direction: column;
-  padding: 1.875rem;
-  margin-bottom: 1.875rem;
-  gap: 1.875rem;
+  padding: clamp(0rem,2.308vw,1.875rem);
+  margin-bottom: clamp(0rem,2.308vw,1.875rem);
+  gap: clamp(0rem,2.308vw,1.875rem);
   background-color: var(--search-card-bg-color);
   border-radius: 8px;
   min-width: fit-content;
-  zoom: 0.8;
+  align-items: center;
 }
 
 .movie-info-container img {
   height: max-content;
+  width: 100%;
+  max-width: 384px;
   border-radius: 8px;
   color: var(--main-h1-color);
 }
@@ -64,7 +65,7 @@
 .movie-text-container h1{
   background-color: var(--search-card-title-bg-color);
   margin: 0;
-  padding-top: 1.875rem;
+  padding-top: clamp(0rem,2.308vw,1.875rem);
   border-top-right-radius: 8px;
   border-top-left-radius: 8px;
   color: var(--main-h1-color);
@@ -73,15 +74,15 @@
 .movie-text-container h2{
   background-color: var(--search-card-title-bg-color);
   margin: 0;
-  padding-top: 0.9375rem;
+  padding-top: clamp(0rem,2.308vw,0.9375rem);
   color: var(--main-h1-color);
 }
 
 .movie-text-container p{
   background-color: var(--search-card-desc-bg-color);
   margin: 0;
-  padding: 1.875rem;
-  padding-top: 0.9375rem;
+  padding: clamp(0rem,2.308vw,1.875rem);
+  padding-top: clamp(0rem,2.308vw,0.9375rem);
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
   color: var(--main-h1-color);
@@ -89,24 +90,32 @@
 
 #movie-studios{
   background-color: var(--search-card-title-bg-color);
-  padding: 0.9375rem;
+  padding: clamp(0rem,2.308vw,0.9375rem);
   border-radius: 0;
 }
 
 .movie-review-container{
   display: flex;
   flex-direction: column;
-  gap: 1.875rem;
+  gap: clamp(0rem,2.308vw,1.875rem);
   align-items: center;
 }
 
 .movie-review-form-box{
-  padding: 1.875rem;
+  display: flex;
+  padding: clamp(0rem,2.308vw,1.875rem);
   background-color: var(--search-card-bg-color);
   height: min-content;
-  width: min-content;
+  width: 95%;
   border-radius: 8px;
-  zoom: 0.8;
+}
+
+.movie-review-list-box{
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: clamp(0rem,2.308vw,1.875rem);
+  margin-right: 1rem;
 }
 
 .movie-genres{
@@ -114,36 +123,61 @@
   display: flex;
   flex-wrap: wrap;
   flex-direction: row;
-  padding: 0.9375rem;
+  padding: clamp(0rem,2.308vw,0.9375rem);
   padding-bottom: 0;
   margin: 0;
   background-color: var(--search-card-desc-bg-color);
-  gap: 0.9375rem;
+  gap: clamp(0rem,2.308vw,0.9375rem);
 }
 
 .movie-genre-item p{
-  padding: 0.9375rem;
+  padding: clamp(0rem,2.308vw,0.9375rem);
   border-radius: 8px;
   background-color: var(--search-card-title-bg-color);
 }
 
-/*.reviewList{ This will change after we add "friend" reviews to this page
-  width: 100%;
-  flex-direction: column-reverse;
-}*/
+.movie-back-button {
+  display: flex;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--test-colour-rusty-red);
+  padding: 0;
+  line-height: 26px;
+  border-radius: 2px;
+  width: fit-content;
+  height: fit-content;
+  margin-bottom: 0.5rem;
+}
 
-@media (min-width: 450px){
-  .movie-container {
-    zoom: 1;
-  }
+.movie-back-button:hover {
+  box-shadow: 0 0 10px var(--box-shadow-4);
+}
 
+@media (min-width: 550px){
   .movie-info-container {
     flex-direction: row;
+    align-items: start;
   }
 
   .movie-review-container{
     flex-direction: row;
     align-items: start;
+  }
+
+  .movie-review-form-box {
+    width: 46.915%;
+  }
+}
+
+@media (min-width: 950px){
+  .movie-review-list-box{
+    flex-direction: row;
+    margin: 0;
+  }
+
+  .movie-info-container img{
+    max-width: 316px;
   }
 }
 
@@ -153,11 +187,7 @@
     margin-right: 5rem;
   }
 
-  .movie-info-container{
-    zoom: 1;
-  }
-
-  .movie-review-form-box{
-    zoom: 1;
+  .movie-info-container img{
+    max-width: 300px;
   }
 }

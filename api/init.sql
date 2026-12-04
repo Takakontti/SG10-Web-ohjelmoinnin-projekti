@@ -48,7 +48,7 @@ create table reviews(
 );
 
 insert into users(id,username,email,password_hash) values ('00000000-0000-8000-b000-100000000000','testuser','test@tester.fi','$2b$10$jyB2UDAJZLi5xkkdUVYhEuM3ZuSSk2bYLgEiPt0kiFhFHPQsn/YAK');
-insert into movie_groups (id,group_name) values ('10000000-0000-8000-b000-000000000000','Julkinen');
+insert into movie_groups (id,group_name) values ('10000000-0000-8000-b000-000000000000','Julkinen'),('20000000-0000-8000-b000-000000000000','ReallyReallyRealyLongGroupName');
 
 -- AI generated test data starts here
 
@@ -171,6 +171,10 @@ INSERT INTO reviews(user_id,stars,review,posted_date,movie_id,movie_title,movie_
 	('a0000001-0000-8000-b000-000000000024',8,'A quiet, confident film that trusts its audience. No explosions, no twists. Just great acting and a beautiful story told well.','2024-02-27 16:03:28.574 +1100',267890,'Small Rivers','Pequeños Ríos',2019),
 	('a0000001-0000-8000-b000-000000000025',5,'It is fine. That is the most I can say. You will not be disappointed but you will not be thrilled either.','2023-12-28 05:17:42.919 -0200',278901,'A Place to Leave','Un Lugar para Marcharse',2016);
 
+insert into reviews(group_id, user_id, stars, review, posted_date, movie_id, movie_title, movie_original_title, movie_poster_path, movie_release_year) VALUES
+	('a1b2c3d4-0006-8a00-b000-000000000006','a0000001-0000-8000-b000-000000000001',8,'A stunning visual masterpiece with incredible pacing. The soundtrack alone is worth the price of admission.','2025-01-14 09:23:47.512 +0000',64690,'Drive',NULL,'https://image.tmdb.org/t/p/w342/602vevIURmpDfzbnv5Ubi6wIkQm.jpg',2011),
+	('a1b2c3d4-0006-8a00-b000-000000000006','a0000001-0000-8000-b000-000000000002',3,'Started strong but fell apart in the third act. Too many subplots for one film.','2025-02-02 14:07:33.891 -0500',64690,'Drive',NULL,'https://image.tmdb.org/t/p/w342/602vevIURmpDfzbnv5Ubi6wIkQm.jpg',2011),
+	('a1b2c3d4-0006-8a00-b000-000000000006','a0000001-0000-8000-b000-000000000003',10,'','2025-01-28 22:15:09.004 +0530',64690,'Drive',NULL,'https://image.tmdb.org/t/p/w342/602vevIURmpDfzbnv5Ubi6wIkQm.jpg',2011);
 
 insert into group_members(user_id,group_id,is_admin) values
 	('a0000001-0000-8000-b000-000000000006','a1b2c3d4-0001-8a00-b000-000000000001',true),
@@ -223,6 +227,7 @@ insert into group_members(user_id,group_id,is_admin) values
 	('a0000001-0000-8000-b000-000000000018','a1b2c3d4-0020-8a00-b000-000000000020',false),
 	('a0000001-0000-8000-b000-000000000007','a1b2c3d4-0023-8a00-b000-000000000023',false),
 	('a0000001-0000-8000-b000-000000000023','a1b2c3d4-0013-8a00-b000-000000000013',false),
-	('00000000-0000-8000-b000-100000000000','a1b2c3d4-0006-8a00-b000-000000000006',false);
-
+	('00000000-0000-8000-b000-100000000000','a1b2c3d4-0006-8a00-b000-000000000006',false),
+	('00000000-0000-8000-b000-100000000000','a1b2c3d4-0007-8a00-b000-000000000007',false),
+	('00000000-0000-8000-b000-100000000000','20000000-0000-8000-b000-000000000000',false);
 -- AI generated test data ends here

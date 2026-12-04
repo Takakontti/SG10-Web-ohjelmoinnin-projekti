@@ -10,6 +10,9 @@ export default function TopBar(){
 
   return(
     <header>
+      <div className='service-logo'>
+        <img type='svg' src="src/assets/MovCha_logo.svg" />
+      </div>
       <button className="profile_button" onClick={authPage}>
         <i className='bi bi-person-fill' alt="Profiili"  />
       </button>
