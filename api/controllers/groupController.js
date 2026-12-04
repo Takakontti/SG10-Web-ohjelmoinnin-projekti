@@ -1,4 +1,5 @@
-import { getGroupUsernames, getUserGroups, createGroupMovieList, makeNewGroup, inviteNewUser } from '../models/group.js'
+import { checkForExistingUser, getIdByUser } from '../models/user.js'
+import { getGroupUsernames, getUserGroups, createGroupMovieList, makeNewGroup, inviteNewUser, deleteGroup, isGroupMember } from '../models/group.js'
 import * as uuid from 'uuid'
 
 const getGroupUsers = async (req, res, next) => {
@@ -67,7 +68,7 @@ const createNewGroup = async (req, res, next) => {
 }
 
 const inviteUser = async (req, res, next) => {
-  const groupId = req.body.groupId
+  const { groupId } = req.params
   const userName = req.body.userName
 
   if (!userName.trim()) {
@@ -78,16 +79,38 @@ const inviteUser = async (req, res, next) => {
     return res.status(422).json({ message: 'Ryhmä vaaditaan.' })
   }
 
+  const checkUser = await checkForExistingUser(userName, userName) //Double username here to allow inviting people with email as well.
+  if (!checkUser.rows[0]){
+    return res.status(409).json({ message: 'Käyttäjää ei löydy' })
+  }
+
+  const userId = await getIdByUser(userName)
+  const checkMemberStatus = await isGroupMember(groupId, userId)
+  if (checkMemberStatus) {
+    return res.status(409).json({ message: 'Käyttäjä on jo ryhmässä' })
+  }
+
   try {
     const result = await inviteNewUser(userName, groupId)
     return res.status(201).json({ message: 'User invited successfully', result })
   } catch (error) {
-    // ? detailissa katsoo että onko se undefined vaikko ei
-    if(error.detail?.includes('already exists')){
-      return res.status(409).json({ message: 'Ryhmän nimi on jo käytössä' })
-    }
     next(error)
   }
 }
 
-export { getGroupUsers, getAvailableGroups, createMovieList, createNewGroup, inviteUser }
+const deleteSelectedGroup = async (req, res, next) => {
+  const { groupId } = req.params
+
+  if (!groupId.trim()) {
+    return res.status(422).json({ message: 'Ryhmä vaaditaan.' })
+  }
+
+  try {
+    await deleteGroup(groupId)
+    return res.status(201).json({ message: 'Group deleted successfully' })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export { getGroupUsers, getAvailableGroups, createMovieList, createNewGroup, inviteUser, deleteSelectedGroup }

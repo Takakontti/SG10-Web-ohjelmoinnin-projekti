@@ -43,6 +43,17 @@ const isGroupAdmin = async (groupId, userId) => {
   return result.rowCount > 0
 }
 
+const checkGroupExistence = async (groupId) => {
+  const result = await pool.query(
+    `SELECT 1
+		 FROM movie_groups
+		 WHERE id = $1`,
+    [groupId]
+  )
+
+  return result.rowCount > 0
+}
+
 const isGroupMember = async (groupId, userId) => {
   const result = await pool.query(
     `SELECT 1
@@ -84,10 +95,10 @@ const makeNewGroup = async (groupName, userId) => {
   return result.rows[0]
 }
 
-const inviteNewUser = async (userName, groupId) => { // WITH * AS makes a temporary table with only the id from our query, no need for complicated join statements.
+const inviteNewUser = async (userName, groupId) => { // WITH "Blank" AS makes a temporary table with only the id from our query, no need for complicated join statements.
   const result = await pool.query(
     `WITH get_user_id AS (
-      SELECT id FROM users WHERE username = $1
+      SELECT id FROM users WHERE username = $1 or email = $1
     )
     INSERT INTO group_members (user_id, group_id, is_admin)
     SELECT u.id, $2, 'f'
@@ -95,7 +106,27 @@ const inviteNewUser = async (userName, groupId) => { // WITH * AS makes a tempor
     [userName, groupId]
   )
 
-  return result.rows[0] // Tweaks needed on this to check if user exists.
+  return result.rows[0]
 }
 
-export { getGroupUsernames, getUserGroups, isGroupAdmin, isGroupMember, createGroupMovieList, makeNewGroup, inviteNewUser }
+const deleteGroup = async (groupId) => {
+  const result = await pool.query(
+    `DELETE FROM movie_groups
+    WHERE id = $1`,
+    [groupId]
+  )
+
+  return result.rows[0]
+}
+
+export { 
+  getGroupUsernames,
+  getUserGroups,
+  isGroupAdmin,
+  isGroupMember,
+  createGroupMovieList,
+  makeNewGroup,
+  inviteNewUser,
+  deleteGroup,
+  checkGroupExistence
+}
