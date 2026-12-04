@@ -134,7 +134,7 @@ export const getMovieById = async (req,res,next) => {
       if(resultsFI.data.production_companies.length === 0){
         return resultsRaw.data.production_companies.map(company => company.name)
       }else{
-        return resultsRaw.data.production_companies.map(company => company.name)
+        return resultsFI.data.production_companies.map(company => company.name)
       }
     }
 

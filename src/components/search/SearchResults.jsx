@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import './SearchResults.css'
 import axios from 'axios'
-import { Link, useSearchParams } from 'react-router'
-import NavBar from './NavBar'
+import { Link, useSearchParams, useNavigate } from 'react-router'
+import NavBar from '../NavBar'
 
 export default function SearchResults() {
   const [searchParams] = useSearchParams()
@@ -10,13 +10,14 @@ export default function SearchResults() {
   const [lastPage,setLastPage] = useState(0)
   const [getPage,setGetPage] = useState(1)
   const [error,setError] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() =>{
     async function loadMovies() {
       try{
         const searchPhrase = searchParams.get('query')
         
-        const response = await axios.get(`/api/movie/search`,{ params: {
+        const response = await axios.get('/api/movie/search',{ params: {
           query: searchPhrase,
           page: getPage,
           index: searchData.length || 0
@@ -76,7 +77,12 @@ export default function SearchResults() {
       <div className='search-foundation'>
         <NavBar />
         <div className='search-container'>
-          <h1>Hakutulokset:</h1>
+          <div className='search-title-container'>
+            <button className='search-back-button' onClick={() => navigate(-1)}>
+              <i className='bi bi-arrow-left-square' aria-hidden='true' />
+            </button>
+            <h1>Hakutulokset:</h1>
+          </div>
           {errorHandler()}
           <ul className='movie-card-container'>
             {searchData.map(
@@ -84,7 +90,7 @@ export default function SearchResults() {
                 return(
                   <li className='movie-card' key={movie.id}>
                     <Link className='movie-card-content' to={`/movie?id=${movie.movieId}`}>
-                      <img src={movie.posterPath} alt="Movie poster" />
+                      <img src={movie.posterPath} alt={`${movie.title} poster`} />
                       <div className='movie-card-text-box'>
                         <div className='movie-card-title-box'>
                           <h2>{movie.title}</h2>
