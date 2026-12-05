@@ -26,6 +26,12 @@
     width: 100%;
 }
 
+.group-paragraph-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
 .group-create-buttons-container {
     display: flex;
     align-items: center;
@@ -34,6 +40,14 @@
 
 .group-create-buttons {
     width: 49%;
+}
+
+#settings {
+    flex-direction: column;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 5px;
 }
 
 .group-creation-alert-field {
@@ -73,18 +87,6 @@
     outline-offset: -2px;
 }
 
-.group-selection {
-    border: var(--border-5);
-    border-radius: 8px;
-    background-color: var(--main-bg-color);
-    width: 72%;
-}
-
-#select-group {
-    justify-content: flex-start;
-    gap: 10px;
-}
-
 @media (min-width: 850px) {
 
     .group-creation-form-group {
@@ -93,9 +95,5 @@
 
     .group-input {
         width: 100%;
-    }
-
-    .group-selection {
-        width: 80%;
     }
 }

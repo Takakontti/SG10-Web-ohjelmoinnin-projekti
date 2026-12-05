@@ -2,9 +2,8 @@ import { Form, Button, Alert } from 'react-bootstrap'
 import { useState } from 'react'
 import axios from 'axios'
 
-function AddUserToGroup({showPopUp, closePopUp, groups}) {
+function AddUserToGroup({showPopUp, closePopUp, groupName, groupId}) {
   const [userName, setUserName] = useState('')
-  const [groupId, setGroupId] = useState('')
   const [isInviting, setIsInviting] = useState(false)
   const [errors, setErrors] = useState({})
   const [success, setSuccess] = useState ({})
@@ -29,7 +28,7 @@ function AddUserToGroup({showPopUp, closePopUp, groups}) {
 
     setIsInviting(true)
     try {
-      await axios.post('/api/groups/invite-into-group', {
+      await axios.post(`/api/groups/${groupId}/invite-into-group`, {
         userName: userName,
         groupId: groupId
       })
@@ -51,27 +50,17 @@ function AddUserToGroup({showPopUp, closePopUp, groups}) {
                         {errors.form && <Alert className='group-creation-error' variant="danger" role="alert">{errors.form}</Alert>}
                         {success.form && <Alert className='group-creation-success' variant="success" role="alert">{success.form}</Alert>}
                     </div>
-                    <Form.Group id='select-group' className="group-creation-form-group">
-                        <Form.Label>Ryhmä:</Form.Label>
-                        <Form.Select
-                            className='group-selection'
-                            value={groupId}
-                            onChange={(event) => setGroupId(event.target.value)}
-                            disabled={groups.length === 0}
-                        >
-                            {groups.map((group) => (
-                            <option value={group.id} key={group.id}>{group.name}</option>
-                            ))}
-                        </Form.Select>
-                    </Form.Group>
+                    <div className='group-paragraph-container'>
+                        <p>Ryhmä:</p>
+                        <p>{groupName}</p>
+                    </div>
                     <Form.Group className="group-creation-form-group">
-                        
                         <Form.Label>Käyttäjän nimi:</Form.Label>
                         <Form.Control
                         className='group-input'
                         id='input-field'
                         type="text"
-                        placeholder="Nimi tähän..."
+                        placeholder="Nimi tai sähköposti tähän..."
                         value={userName}
                         onChange={(e) => {
                             setUserName(e.target.value)
