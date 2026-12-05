@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { Form } from 'react-bootstrap'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router'
 import axios from 'axios'
 import './GroupView.css'
@@ -8,6 +9,7 @@ import MessageList from '../message/MessageList'
 import GroupMembers from './GroupMembers'
 import GroupCreation from './GroupCreation'
 import AddUserToGroup from './AddUserToGroup'
+import GroupSettings from './GroupSettings'
 
 export default function GroupView() {
   const navigate = useNavigate()
@@ -21,6 +23,9 @@ export default function GroupView() {
   const [groupContent, setGroupContent] = useState('reviews')
   const [creationPopUp, setCreationPopUp] = useState(false)
   const [addUserPopUp, setAddUserPopUp] = useState(false)
+  const [groupSettingsPopUp, setGroupSettingsPopUp] = useState(false)
+  const [refreshView, setRefreshView] = useState(false)
+  const [refreshProp, setRefreshProp] = useState(false)
 
   function groupNames(value) {
     const selectedGroup = groups.find((group) => group.id === value)
@@ -32,16 +37,34 @@ export default function GroupView() {
   }
 
   function showChatPopUps() {
-    if(creationPopUp && !addUserPopUp) {
+    if(creationPopUp && !addUserPopUp && !groupSettingsPopUp) {
+      if(!refreshProp) {
+        setRefreshProp(true)
+      }
       return <GroupCreation showPopUp={creationPopUp} closePopUp={() => setCreationPopUp(false)} />
     } 
-    else if (addUserPopUp && !creationPopUp) {
-      return <AddUserToGroup showPopUp={addUserPopUp} closePopUp={() => setAddUserPopUp(false)} groups={groups} />
-    } 
+    else if (addUserPopUp && !creationPopUp && !groupSettingsPopUp) {
+      if(!refreshProp) {
+        setRefreshProp(true)
+      }
+      return <AddUserToGroup showPopUp={addUserPopUp} closePopUp={() => setAddUserPopUp(false)} groupName={groupName} groupId={selectedGroupId} />
+    }
+    else if (groupSettingsPopUp && !creationPopUp && !addUserPopUp) {
+      if(!refreshProp) {
+        setRefreshProp(true)
+      }
+      return <GroupSettings showPopUp={groupSettingsPopUp} closePopUp={() => setGroupSettingsPopUp(false)} groupId={selectedGroupId} />
+    }
     else {
-      if(creationPopUp || addUserPopUp) { // This is here so we can never set these values to true permanently. 
+      if(creationPopUp || addUserPopUp || groupSettingsPopUp) { // This is here so we can never set these values to true permanently. 
         setAddUserPopUp(false)
         setCreationPopUp(false) 
+        setGroupSettingsPopUp(false)
+      }
+
+      if (refreshProp) {
+        setRefreshProp(false)
+        setRefreshView(!refreshView)
       }
 
       return (
@@ -113,7 +136,7 @@ export default function GroupView() {
     }
 
     loadGroups()
-  }, [requestedGroupId, creationPopUp, addUserPopUp])
+  }, [requestedGroupId, refreshView])
 
   return(
     <>
@@ -122,7 +145,7 @@ export default function GroupView() {
 
         <div className='main-group-container' /*onTouchEnd={handleSwipe}*/>
           <div id='button-parent' className='action group-chat-button-container'>
-            <button className="group-buttons" >
+            <button className="group-buttons" onClick={() => setGroupSettingsPopUp(true)} >
               <i className="bi bi-gear" aria-hidden="true" />
             </button>
             <div className='group-select-container'>

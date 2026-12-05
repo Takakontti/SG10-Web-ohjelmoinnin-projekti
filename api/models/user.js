@@ -36,11 +36,19 @@ const registerUser = async (email, user, pwd) => {
       [id]
     )
     return result.rows
+  },
+  getIdByUser = async (username) => {
+    const result = await pool.query(
+      'SELECT id FROM users WHERE username = $1 or email = $1',
+      [username]
+    )
+    return result.rows[0].id
   }
   
 export { 
   registerUser,
   checkForExistingUser,
   verifyUser,
-  getUserByID
+  getUserByID,
+  getIdByUser
 }
