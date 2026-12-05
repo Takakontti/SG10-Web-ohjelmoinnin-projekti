@@ -180,5 +180,11 @@ Yht 8h
 
 - 00:00-01:00 viestien backend koodaus
 - 04:00-05:00 viestien backend koodaus
+- 18:30-23:00 visetien frontend koodaus
 
-Yht 2h
+Yht 7h 30m
+
+## 05.12.2026
+
+- 01:00-02:00 viestien frontend koodaus
+- 19:45-20:00 viestien frontend koodaus

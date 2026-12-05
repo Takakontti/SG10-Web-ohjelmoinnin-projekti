@@ -14,13 +14,18 @@ const postReview = async (req, res, next) => {
 
     try {
       const userId = req.user.id
-
-      await createReview(userId, stars, reviewText, movieID, {
-        title: movieTitle || `Elokuva ${movieID}`,
-        originalTitle: movieOriginalTitle || null,
-        posterPath: moviePosterPath || null,
-        releaseYear: movieReleaseYear || null
-      }, groupID || undefined)
+      
+      await createReview(
+        userId,
+        stars,
+        reviewText,
+        movieID,
+        movieTitle || `Elokuva ${movieID}`,
+        movieOriginalTitle || null,
+        moviePosterPath || null,
+        movieReleaseYear || null,
+        groupID || undefined
+      )
       return res.status(201).json({ message: 'Review created successfully' })
     }
     catch(err) {
