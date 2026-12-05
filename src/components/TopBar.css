@@ -11,15 +11,20 @@ header {
   width: 4rem;
   margin: 0.625rem;
   border-radius: 50%;
-  border: var(--border-1);
+  border: var(--border-5);
+  background-color: var(--group-button-bg);
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
 
+.service-logo:hover {
+  box-shadow: none;
+}
+
 .service-logo img {
-  height: 80%;
-  width: 80%;
+  height: 100%;
+  width: 100%;
 }
 
 .profile_button {

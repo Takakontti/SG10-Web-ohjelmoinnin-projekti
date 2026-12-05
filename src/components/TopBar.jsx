@@ -20,9 +20,9 @@ export default function TopBar(){
 
   return(
     <header>
-      <div className='service-logo' onClick={() => navigate('/')}>
+      <button className='service-logo' onClick={() => navigate('/')}>
         <img type='svg' src="src/assets/MovCha_logo.svg" alt="MovCha logo" />
-      </div>
+      </button>
       <div className='auth-buttons'>
         <button className="logout_button" onClick={logout}>
           <i className='bi bi-box-arrow-in-left' alt="Kirjaudu ulos" />
