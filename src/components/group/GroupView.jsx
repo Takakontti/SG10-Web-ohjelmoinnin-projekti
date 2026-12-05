@@ -1,10 +1,10 @@
-import { Form } from 'react-bootstrap'
 import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router'
 import axios from 'axios'
 import './GroupView.css'
 import NavBar from '../NavBar'
 import ReviewList from '../review/ReviewList'
+import MessageList from '../message/MessageList'
 import GroupMembers from './GroupMembers'
 import GroupCreation from './GroupCreation'
 import AddUserToGroup from './AddUserToGroup'
@@ -18,6 +18,7 @@ export default function GroupView() {
   const [groupsLoading, setGroupsLoading] = useState(true)
   const [groupsError, setGroupsError] = useState('')
   const [groupName, setGroupName] = useState('')
+  const [groupContent, setGroupContent] = useState('reviews')
   const [creationPopUp, setCreationPopUp] = useState(false)
   const [addUserPopUp, setAddUserPopUp] = useState(false)
 
@@ -45,7 +46,11 @@ export default function GroupView() {
 
       return (
       <div className='group-review-list'>
-        {selectedGroupId === '' ? <p>Odotetaan</p> : <ReviewList groupId={selectedGroupId} />}
+        {selectedGroupId === '' ? <p>Odotetaan</p> : (
+          groupContent === 'reviews'
+            ? <ReviewList groupId={selectedGroupId} />
+            : <MessageList groupId={selectedGroupId} />
+        )}
       </div> )
     }
   }
@@ -155,7 +160,23 @@ export default function GroupView() {
           </div>
 
           <div id='group-chat' className='group-chat-section'>
-            <h1>{groupName}</h1>
+            <div className='group-feed-switch' role='group' aria-label='Ryhmän sisältö'>
+              <h1>{groupName}</h1>
+              <button
+                type='button'
+                className='group-buttons'
+                onClick={() => setGroupContent('reviews')}
+              >
+                <i className="bi bi-star-fill" aria-hidden="true" />
+              </button>
+              <button
+                type='button'
+                className='group-buttons'
+                onClick={() => setGroupContent('messages')}
+              >
+                <i className="bi bi-chat-left-text-fill" aria-hidden="true" />
+              </button>
+            </div>
             {showChatPopUps()}
           </div>
 

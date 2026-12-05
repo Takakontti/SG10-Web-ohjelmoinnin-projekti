@@ -138,6 +138,27 @@
   width: 100%;
 }
 
+.group-feed-switch {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.group-feed-switch h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.group-feed-switch button {
+  margin: 0;
+}
+
 /*
 #list-button {
 
