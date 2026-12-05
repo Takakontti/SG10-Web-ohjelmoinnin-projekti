@@ -21,10 +21,7 @@
 .message-content {
   margin: 0;
   padding: 1rem;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
   color: var(--input-text-color);
-  overflow-wrap: anywhere;
 }
 
 .message-username {
