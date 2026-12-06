@@ -10,6 +10,7 @@ import GroupMembers from './GroupMembers'
 import GroupCreation from './GroupCreation'
 import AddUserToGroup from './AddUserToGroup'
 import GroupSettings from './GroupSettings'
+import MessagePost from '../message/MessagePost'
 
 export default function GroupView() {
   const navigate = useNavigate()
@@ -201,6 +202,7 @@ export default function GroupView() {
               </button>
             </div>
             {showChatPopUps()}
+            <MessagePost groupId={selectedGroupId} onMessageSent={() => setRefreshView(!refreshView)} />
           </div>
 
           <div id='participants' className='action group-chat-participants'>
