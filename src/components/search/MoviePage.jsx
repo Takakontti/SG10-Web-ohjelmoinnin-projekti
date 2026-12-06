@@ -42,10 +42,11 @@ export default function MoviePage() {
         // Stupid workaround for not having a dedicated auth route
         const mappedGroups = response.data.groups.map(groupID => groupID.id)
         const exclusiveGroups = mappedGroups.slice(1)
-        const groupString = "'" + exclusiveGroups.join("','") + "'"
+        const groupString = '\'' + exclusiveGroups.join('\',\'') + '\''
         setGroupIDs(groupString)
-      }catch(err){
-      }      
+      }catch {
+        setError('Jotain meni pieleen, yritä uudestaan myöhemmin')
+      }
     }
 
     checkAuth()

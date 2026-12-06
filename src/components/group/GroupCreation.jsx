@@ -1,6 +1,5 @@
 import { Form, Button, Alert } from 'react-bootstrap'
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
 import axios from 'axios'
 import './GroupCreation.css'
 
@@ -78,7 +77,7 @@ function GroupCreation({showPopUp, closePopUp}) {
                   setSuccess((success) => ({ ...success, form: undefined }))
                 }}
                 disabled={isCreating}>
-                  {isCreating ? 'Luodaan...' : 'Luo Ryhmä'}
+                {isCreating ? 'Luodaan...' : 'Luo Ryhmä'}
               </Button>
             </div>
           </Form>

@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react"
-import axios from "axios"
-import { Link } from "react-router"
+import { useEffect, useState } from 'react'
+import axios from 'axios'
+import { Link } from 'react-router'
 import './FrontPageMovieCard.css'
 
 export default function FrontPageMovieCards({sortType}) {
@@ -16,11 +16,11 @@ export default function FrontPageMovieCards({sortType}) {
         console.log(response)
         setDiscoveryData(response.data.movies)
       } catch (error) {
-        
+        console.error('Failed to fetch movies:', error)
       }
     }
     discoverMovies()
-  },[])
+  },[sortType])
 
   return (
     <ul className='discover-card-container'>

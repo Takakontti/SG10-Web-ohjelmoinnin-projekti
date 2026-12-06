@@ -37,16 +37,16 @@ const getGroupUsers = async (req, res, next) => {
   }
 
 const getGroupUsersExcludingSelf = async (req, res, next) => {
-    const { groupId } = req.params
-    const userId = req.user.id
+  const { groupId } = req.params
+  const userId = req.user.id
   
-    try {
-      const usernames = await getGroupUsernamesExcludingSelf(groupId, userId)
-      return res.status(200).json({ usernames })
-    } catch (error) {
-      return next(error)
-    }
+  try {
+    const usernames = await getGroupUsernamesExcludingSelf(groupId, userId)
+    return res.status(200).json({ usernames })
+  } catch (error) {
+    return next(error)
   }
+}
 
 const createMovieList = async (req, res, next) => {
   const { groupId } = req.params
