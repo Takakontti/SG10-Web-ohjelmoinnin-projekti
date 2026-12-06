@@ -44,8 +44,8 @@ export default function MoviePage() {
         const exclusiveGroups = mappedGroups.slice(1)
         const groupString = '\'' + exclusiveGroups.join('\',\'') + '\''
         setGroupIDs(groupString)
-      }catch {
-        setError('Jotain meni pieleen, yritä uudestaan myöhemmin')
+      }catch (err) {
+        console.error('Failed to check user authentication:', err)
       }
     }
 
