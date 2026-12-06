@@ -25,7 +25,7 @@ export default function GroupView() {
   const [creationPopUp, setCreationPopUp] = useState(false)
   const [addUserPopUp, setAddUserPopUp] = useState(false)
   const [groupSettingsPopUp, setGroupSettingsPopUp] = useState(false)
-  const [refreshView, setRefreshView] = useState(false)
+  const [refreshView, setRefreshView] = useState(0)
   const [refreshProp, setRefreshProp] = useState(false)
 
   function groupNames(value) {
@@ -34,6 +34,7 @@ export default function GroupView() {
     if (selectedGroup) {
       setSelectedGroupId(selectedGroup.id)
       setGroupName(selectedGroup.name)
+      sessionStorage.setItem('selectedGroupId', selectedGroup.id)
     }
   }
 
@@ -65,7 +66,7 @@ export default function GroupView() {
 
       if (refreshProp) {
         setRefreshProp(false)
-        setRefreshView(!refreshView)
+        setRefreshView((current) => current + 1)
       }
 
       return (
@@ -73,7 +74,7 @@ export default function GroupView() {
         {selectedGroupId === '' ? <p>Odotetaan</p> : (
           groupContent === 'reviews'
             ? <ReviewList groupId={selectedGroupId} />
-            : <MessageList groupId={selectedGroupId} />
+            : <MessageList groupId={selectedGroupId} refresh={refreshView}/>
         )}
       </div> )
     }
@@ -119,14 +120,18 @@ export default function GroupView() {
         setGroups(availableGroups)
 
         const requestedGroup = availableGroups.find((group) => group.id === requestedGroupId)
-        const groupToSelect = requestedGroup || availableGroups[0]
+        const savedGroupId = sessionStorage.getItem('selectedGroupId')
+        const savedGroup = availableGroups.find((group) => group.id === savedGroupId)
+        const groupToSelect = requestedGroup || savedGroup || availableGroups[0]
 
         if (groupToSelect) {
           setSelectedGroupId(groupToSelect.id)
           setGroupName(groupToSelect.name)
+          sessionStorage.setItem('selectedGroupId', groupToSelect.id)
         } else {
           setSelectedGroupId('')
           setGroupName('')
+          sessionStorage.removeItem('selectedGroupId')
         }
       } catch (error) {
         console.error('Failed to load review groups:', error)
@@ -202,12 +207,12 @@ export default function GroupView() {
               </button>
             </div>
             {showChatPopUps()}
-            <MessagePost groupId={selectedGroupId} onMessageSent={() => setRefreshView(!refreshView)} />
+            <MessagePost groupId={selectedGroupId} onMessageSent={() => setRefreshView((current) => current + 1)} />
           </div>
 
           <div id='participants' className='action group-chat-participants'>
             <h1>Jäsenet</h1>
-            {selectedGroupId === '' ? <p>Odotetaan</p> : <GroupMembers groupId={selectedGroupId} />}
+            {selectedGroupId === '' ? <p>Odotetaan</p> : <GroupMembers groupId={selectedGroupId} refresh={refreshView} />}
 
             <button title='Lisää käyttäjiä ryhmään' id='new-user-button' className="group-buttons" onClick={() => setAddUserPopUp(true)} >
               <i className="bi bi-plus-lg" aria-hidden="true" />

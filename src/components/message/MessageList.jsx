@@ -6,7 +6,7 @@ import './MessageList.css'
 const PAGE_SIZE = 8
 const FIRST_ITEM_INDEX = 100000
 
-function MessageList({ groupId }) {
+function MessageList({ groupId, refresh }) {
   const [messages, setMessages] = useState([])
   const [hasMore, setHasMore] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -53,7 +53,7 @@ function MessageList({ groupId }) {
     loadMessages()
 
     return () => controller.abort()
-  }, [route, groupId])
+  }, [route, groupId, refresh])
 
   useLayoutEffect(() => {
     if (scrollAnchorRef.current !== null) {

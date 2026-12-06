@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 
-export default function GroupMembers({ groupId }) {
+export default function GroupMembers({ groupId, refresh }) {
   const [usernames, setUsernames] = useState([])
   const [error, setError] = useState('')
 
@@ -22,7 +22,7 @@ export default function GroupMembers({ groupId }) {
     return () => {
       isCurrentReq = false
     } 
-  }, [groupId])
+  }, [groupId, refresh])
 
   return (
     <ul className='group-participant-list'>

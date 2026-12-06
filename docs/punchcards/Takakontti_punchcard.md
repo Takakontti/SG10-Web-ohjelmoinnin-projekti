@@ -188,3 +188,10 @@ Yht 7h 30m
 
 - 01:00-02:00 viestien frontend koodaus
 - 19:45-20:00 viestien frontend koodaus
+
+Yht 1h 15m
+
+## 06.12.2026
+
+- 18:45-19:45 viestien lähetys frontend
+- 19:45-20:15 Ryhmänäkymän korjaus
