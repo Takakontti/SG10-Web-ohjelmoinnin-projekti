@@ -69,12 +69,13 @@
   border-top-right-radius: 8px;
   border-top-left-radius: 8px;
   color: var(--main-h1-color);
+  padding-bottom: clamp(0rem,2.308vw,0.4685rem);
 }
 
 .movie-text-container h2{
   background-color: var(--search-card-title-bg-color);
   margin: 0;
-  padding-top: clamp(0rem,2.308vw,0.9375rem);
+  padding-top: clamp(0rem,2.308vw,0.4685rem);
   color: var(--main-h1-color);
 }
 

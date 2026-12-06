@@ -6,7 +6,10 @@ const createReview = async (
     stars,
     review,
     movie,
-    movieMetadata,
+    movieTitle,
+    movieOriginalTitle,
+    moviePosterPath,
+    movieReleaseYear,
     groupID = '10000000-0000-8000-b000-000000000000'
   ) => { 
     const result = await pool.query(
@@ -26,10 +29,10 @@ const createReview = async (
         stars,
         review,
         movie,
-        movieMetadata.title,
-        movieMetadata.originalTitle,
-        movieMetadata.posterPath,
-        movieMetadata.releaseYear,
+        movieTitle,
+        movieOriginalTitle,
+        moviePosterPath,
+        movieReleaseYear,
         groupID
       ]
     )
