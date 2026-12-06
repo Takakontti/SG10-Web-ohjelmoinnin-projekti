@@ -25,3 +25,17 @@ export const getMovie = async (param,lang) => {
   const result = await axios(HTTPOptions)
   return result
 }
+
+export const discoverMovie = async (param,lang) => {
+  const searchTerm = {...param}
+  console.log(param)
+  const HTTPOptions = {
+    'method': 'GET',
+    'url': `https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=${lang}&page=1&sort_by=${searchTerm.query}`,
+    'headers': {
+      'Authorization': `Bearer ${process.env.TMDB_API_READ_ACCESS}`
+    }
+  }
+  const result = await axios(HTTPOptions)
+  return result
+}

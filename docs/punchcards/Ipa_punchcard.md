@@ -166,3 +166,7 @@ Yht 30min
 * Login ja register uudelleenohjauksen parantaminen 23:25-23:40
 * Takaisin-napin lisääminen hakusivuille 23:40-00:50
 * Pikkukorjauksia käyttöliittymään 00:50-01:30
+
+## 6.12.2026
+
+* Etusivun elokuvien haku 19:10-23:10

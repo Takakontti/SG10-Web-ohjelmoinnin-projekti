@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { getMovieById, search } from '../controllers/movieController.js'
+import { getFrontPageMovies, getMovieById, search } from '../controllers/movieController.js'
 
 const router = Router()
 
@@ -14,5 +14,6 @@ router.get('/id',getMovieById)
 http://localhost:5173/api/movie/id?query=testihaku
 */
 
+router.get('/discover',getFrontPageMovies)
 
 export default router
