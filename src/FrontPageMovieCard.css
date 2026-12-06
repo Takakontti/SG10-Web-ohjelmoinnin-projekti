@@ -1,0 +1,79 @@
+.discover-card-container {
+  margin: 0;
+  padding-bottom: clamp(0rem,2.308vw,1rem);
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: auto;
+  min-height: max-content;
+  gap: clamp(0rem,2.308vw,1rem);
+  flex-direction: row;
+  width: clamp(0rem,72.822vw,75.687rem);
+  border: var(--border-5);
+  border-radius: 8px;
+}
+
+.discover-card {
+  background-color: var(--search-card-bg-color);
+  border-radius: 8px;
+  padding: clamp(0rem,2.308vw,1rem);
+  height: fit-content;
+}
+
+.discover-card-content {
+  display: flex;
+  flex-direction: row;
+  background-color: var(--search-card-desc-bg-color);
+  width: 100%;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  cursor: pointer;
+  min-width: 35.625rem;
+}
+
+.discover-card-content:hover {
+  box-shadow: 0 0 10px var(--color-p-red);
+}
+
+.discover-card-content img {
+  width: 100%;
+  min-width: 50%;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  color: var(--main-h1-color);
+}
+
+.discover-card-text-box {
+  font-size: 1rem;
+  min-width: 50%;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  min-height: 100%;
+}
+
+.discover-card-title-box {
+  margin: 0;
+  background-color: var(--search-card-title-bg-color);
+  padding: 0.625rem;
+}
+
+.discover-card-title-box h2,h3{
+  color: var(--main-h1-color);
+  margin: 0;
+}
+
+.discover-card-text-box p {
+  color: var(--main-h1-color);
+  padding: 0.625rem;
+  margin: 0;
+}
+
+@media (min-width: 1300px) {
+  .discover-card-container{
+    width: clamp(0rem,84.211vw,80rem);
+  }
+}

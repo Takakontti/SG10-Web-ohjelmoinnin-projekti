@@ -5,16 +5,22 @@
   width: 80rem;
   margin-left: 0.75rem;
   margin-right: 0.75rem;
-  height: 40rem; /* Temp hardcoded height for the base of the front page */
+  margin-bottom: 6.25rem;
+  height: fit-content;
   padding: 1.875rem;
   border: var(--border-5);
   border-radius: 5px;
   box-shadow: 0 0 10px var(--color-p-red); /* Not sure about the colour yet*/
   background-color: var(--main-bg-color);
+  align-items: center;
 }
 
 .main-container h1 {
   margin: 0;
+  color: var(--main-h1-color);
+}
+
+.main-container h2 {
   color: var(--main-h1-color);
 }
 

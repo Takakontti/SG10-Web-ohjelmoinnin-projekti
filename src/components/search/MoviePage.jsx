@@ -21,6 +21,7 @@ export default function MoviePage() {
   useEffect(() =>{
     async function loadMovies() {
       try{
+        console.log(movieSearchPhrase)
         const response = await axios.get('/api/movie/id',{ params: {
           query: movieSearchPhrase
         }})
