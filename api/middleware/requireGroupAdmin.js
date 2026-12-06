@@ -1,4 +1,4 @@
-import { isGroupAdmin } from '../models/group.js'
+import { checkGroupExistence, isGroupAdmin } from '../models/group.js'
 import * as uuid from 'uuid'
 
 const requireGroupAdmin = async (req, res, next) => {
@@ -14,10 +14,16 @@ const requireGroupAdmin = async (req, res, next) => {
   }
 
   try {
+    const groupExistence = await checkGroupExistence(groupId)
+    
+    if (!groupExistence) {
+      return res.status(404).json({ message: 'Ryhmää ei löydy' })
+    }
+    
     const isAdmin = await isGroupAdmin(groupId, req.user.id)
-
+    
     if (!isAdmin) {
-      return res.status(403).json({ message: 'Only group admins can perform this action' })
+      return res.status(403).json({ message: 'Vain ryhmän ylläpitäjät voivat käyttää tätä' })
     }
 
     return next()

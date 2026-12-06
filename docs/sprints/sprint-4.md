@@ -32,6 +32,12 @@ Tämän sprintin tavoitteena on saada mahdollisimman paljon ominaisuuksia yhdist
 
 ## Sprint review
 
+Tämän sprintin aikana viimeisteltiin keskeneräisiä taskeja ja muutettiin soveluksen väritystä radikaalisti. Arvosteluissa näkyy nyt arvosteltu elokuva. Elokuvien haku toimii lähes täydellisesti mobiilinäkymässä. Ryhmiä voi nyt luoda.
+
 ## Retrospective
 
-23-29.11.2026 Välillä tilastot olivat seuraavat.
+Onnistunutta: Mobiilinäkymät ovat paljon paremmat.
+
+Parannettavaa: Pitää koodata enemmän ja keskittyä ominaisuuksien loppuun saamiseen.
+
+Jatkossa: Jatketaan samalla mallilla, mutta keskitytään olennaisempiin asioihin.

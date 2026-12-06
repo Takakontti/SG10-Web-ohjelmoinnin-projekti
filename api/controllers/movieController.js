@@ -1,4 +1,4 @@
-import { searchMovie,getMovie } from '../models/movie.js'
+import { searchMovie,getMovie, discoverMovie } from '../models/movie.js'
 
 export const search = async (req, res, next) => {  
   try{
@@ -134,12 +134,11 @@ export const getMovieById = async (req,res,next) => {
       if(resultsFI.data.production_companies.length === 0){
         return resultsRaw.data.production_companies.map(company => company.name)
       }else{
-        return resultsRaw.data.production_companies.map(company => company.name)
+        return resultsFI.data.production_companies.map(company => company.name)
       }
     }
 
     const prodCompanies = 'Tuotantoyhtiö(t): ' + getProdCompanies().join(', ')
-
 
     function resolvePosterPath(){
       if(resultsRaw.data.poster_path === null){
@@ -199,5 +198,96 @@ export const getMovieById = async (req,res,next) => {
     return res.status(200).json({ message: 'Fetch was successful', movieDetails: filteredResults})
   }catch(err){
     next(err)
+  }
+}
+
+export const getFrontPageMovies = async (req,res,next) => {
+  try {
+    const discoverResultsEN = await discoverMovie(req.query,'en-US')
+    const discoverResultsFI = await discoverMovie(req.query,'fi-FI')
+
+    if(discoverResultsEN.status!==200){
+      return res.status(discoverResultsEN.status).json({ message: discoverResultsEN.statusText})
+    }
+
+    const simplifiedDiscoverFI = discoverResultsFI.data.results.filter((obj) => {
+      if(obj.overview !== ''){
+        return obj
+      }
+    })
+
+    const discoverResultsRaw = discoverResultsEN.data.results.map(obj => {
+      const finnishMovieData = simplifiedDiscoverFI.find(FIobj => FIobj.id === obj.id)
+      
+      if(finnishMovieData !== undefined){
+        return finnishMovieData
+      }else{
+        return obj
+      }
+    })
+
+    const discoverResultsResolvedPosterPath = discoverResultsRaw.map(obj => {
+      if(obj.poster_path === null){
+        return 'src/assets/posterNotFound.png'
+      }else{
+        return `https://image.tmdb.org/t/p/w342${obj.poster_path}`
+      }
+    })
+
+    const discoverResultsChoppedOverview = discoverResultsRaw.map(obj => {
+      if(obj.overview.length >= 400){
+        return `${obj.overview.slice(0,397)}...`
+      }else{
+        return obj.overview
+      }
+    })
+
+    const filteredDiscovery = discoverResultsRaw.map((obj,index) => {
+      if(obj.release_date !== ''){ // There's probably a better way to do this, but this works.
+        if(obj.title !== obj.original_title){
+          return ({
+            id: obj.id,
+            movieId: obj.id,
+            title: obj.title,
+            originalTitle: obj.original_title,
+            releaseYear: ` (${obj.release_date.slice(0,4)})`,
+            posterPath: discoverResultsResolvedPosterPath[index],
+            overview: discoverResultsChoppedOverview[index]
+          })
+        }else{
+          return ({
+            id: obj.id,
+            movieId: obj.id,
+            title: obj.title,
+            releaseYear: `(${obj.release_date.slice(0,4)})`,
+            posterPath: discoverResultsResolvedPosterPath[index],
+            overview: discoverResultsChoppedOverview[index]
+          })
+        }
+      }else{
+        if(obj.title !== obj.original_title){
+          return ({
+            id: obj.id,
+            movieId: obj.id,
+            title: obj.title,
+            originalTitle: obj.original_title,
+            posterPath: discoverResultsResolvedPosterPath[index],
+            overview: discoverResultsChoppedOverview[index]
+          })
+        }else{
+          return ({
+            id: obj.id,
+            movieId: obj.id,
+            title: obj.title,
+            posterPath: discoverResultsResolvedPosterPath[index],
+            overview: discoverResultsChoppedOverview[index]
+          })
+        }
+      }
+    })
+    console.log(filteredDiscovery[0])
+    return res.status(200).json({ message: 'Discovery was successful', movies: filteredDiscovery})
+  } catch (error) {
+    next(error)
   }
 }

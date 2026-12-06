@@ -10,7 +10,6 @@
     width: 320px;
     max-width: 400px;
     padding: 30px;
-    zoom: 1.2;
     border-radius: 7px;
     border: var(--border-5);
     box-shadow: 0 0 10px var(--color-p-red);
@@ -24,8 +23,24 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 5px;
-    zoom: 1.1;
     width: 100%;
+}
+
+.group-paragraph-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.group-selection-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+#selection {
+    width: 60%;
 }
 
 .group-create-buttons-container {
@@ -36,6 +51,18 @@
 
 .group-create-buttons {
     width: 49%;
+}
+
+#settings {
+    flex-direction: column;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 5px;
+}
+
+.group-back-button {
+    margin-top: 20px;
 }
 
 .group-creation-alert-field {

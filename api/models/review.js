@@ -71,3 +71,26 @@ export {
   showReview,
   showGroupReviews
 }
+
+export const showAllUserGroupReviews = async (userID,movieID) => {
+  const result = await pool.query(
+    `WITH review_creators AS (
+      	SELECT users.id, users.username
+      	FROM users
+      )
+    SELECT reviews.id, review_creators.username, reviews.stars, reviews.review, reviews.posted_date, reviews.movie_id
+      FROM reviews
+      LEFT JOIN review_creators
+      ON reviews.user_id = review_creators.id
+      LEFT JOIN group_members
+      ON reviews.group_id = group_members.group_id
+      LEFT JOIN users
+      ON group_members.user_id = users.id
+      WHERE users.id = $1
+      AND reviews.movie_id = $2
+      AND NOT reviews.group_id = '10000000-0000-8000-b000-000000000000'
+      ORDER BY reviews.posted_date DESC;`,
+    [userID,movieID]
+  )
+  return result.rows
+}

@@ -1,0 +1,31 @@
+.message-list-status {
+  padding: 1rem;
+  color: var(--input-text-color);
+}
+
+.message-item {
+  position: relative;
+  border-radius: 8px;
+  background-color: var(--Ribbon);
+}
+
+.message-post-date {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  color: var(--input-text-color);
+  font-size: small;
+  font-weight: 450;
+}
+
+.message-content {
+  margin: 0;
+  padding: 1rem;
+  color: var(--input-text-color);
+}
+
+.message-username {
+  margin: 0 0 0.5rem;
+  padding: 0.75rem 1rem 0;
+  color: var(--input-text-color);
+}

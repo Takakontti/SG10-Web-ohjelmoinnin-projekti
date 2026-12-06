@@ -145,3 +145,53 @@ Yht 7h 15m
 ## 29.11.2026
 
 - 11:00-14:00 ryhmä listan luominen
+
+Yht 3h
+
+## 30.11.2026
+
+- 13:00-14:10 sprint meeting
+- 18:20-20:45 scrum
+
+Yht 3h 35m
+
+## 01.12.2026
+
+- 15:00-23:00 viestien backend koodaus
+
+Yht 8h
+
+## 02.12.2026
+
+- 02:30-03:30 viestien backend koodaus
+- 19:00-24:00 viestien backend koodaus
+
+Yht 6h
+
+## 03.12.2026
+
+- 00:00-02:30 viestien backend koodaus
+- 14:30-16:00 viestien backend koodaus
+- 20:00-24:00 viestien backend koodaus
+
+Yht 8h
+
+## 04.12.2026
+
+- 00:00-01:00 viestien backend koodaus
+- 04:00-05:00 viestien backend koodaus
+- 18:30-23:00 visetien frontend koodaus
+
+Yht 7h 30m
+
+## 05.12.2026
+
+- 01:00-02:00 viestien frontend koodaus
+- 19:45-20:00 viestien frontend koodaus
+
+Yht 1h 15m
+
+## 06.12.2026
+
+- 18:45-19:45 viestien lähetys frontend
+- 19:45-20:15 Ryhmänäkymän korjaus

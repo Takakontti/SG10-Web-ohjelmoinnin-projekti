@@ -114,7 +114,7 @@ function ReviewList({ groupId }) {
         const title = review.movie_title || `Elokuva ${review.movie_id}`
         const originalTitle = review.movie_original_title
         const releaseYear = review.movie_release_year
-        const postedDate = new Date(review.posted_date).toLocaleDateString()
+        const postedDate = new Date(review.posted_date).toLocaleDateString('fi-FI')
 
         return (
           <li className='review'>
