@@ -1,5 +1,4 @@
-import { Form } from 'react-bootstrap'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router'
 import axios from 'axios'
 import './GroupView.css'

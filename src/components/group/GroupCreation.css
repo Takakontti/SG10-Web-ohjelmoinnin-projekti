@@ -32,6 +32,17 @@
     gap: 10px;
 }
 
+.group-selection-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+#selection {
+    width: 60%;
+}
+
 .group-create-buttons-container {
     display: flex;
     align-items: center;
@@ -48,6 +59,10 @@
     margin-left: auto;
     margin-right: auto;
     gap: 5px;
+}
+
+.group-back-button {
+    margin-top: 20px;
 }
 
 .group-creation-alert-field {

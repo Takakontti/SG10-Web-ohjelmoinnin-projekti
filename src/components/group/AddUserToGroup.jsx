@@ -32,7 +32,7 @@ function AddUserToGroup({showPopUp, closePopUp, groupName, groupId}) {
         userName: userName,
         groupId: groupId
       })
-      setSuccess({form: 'Käyttäjä on lisätty ryhmään!'})
+      setSuccess({ form: 'Käyttäjä on lisätty ryhmään!' })
     } catch (error) {
       setErrors({ form: error.response.data.message })
     } finally {
