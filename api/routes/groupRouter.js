@@ -1,14 +1,14 @@
 import { Router } from 'express'
 import {
-    getGroupUsers,
-    getAvailableGroups,
-    getGroupUsersExcludingSelf,
-    createMovieList,
-    createNewGroup,
-    inviteUser,
-    deleteSelectedGroup,
-    leaveFromGroup,
-    kickUser
+  getGroupUsers,
+  getAvailableGroups,
+  getGroupUsersExcludingSelf,
+  createMovieList,
+  createNewGroup,
+  inviteUser,
+  deleteSelectedGroup,
+  leaveFromGroup,
+  kickUser
 } from '../controllers/groupController.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireGroupAdmin } from '../middleware/requireGroupAdmin.js'

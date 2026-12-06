@@ -288,6 +288,6 @@ export const getFrontPageMovies = async (req,res,next) => {
     console.log(filteredDiscovery[0])
     return res.status(200).json({ message: 'Discovery was successful', movies: filteredDiscovery})
   } catch (error) {
-    
+    next(error)
   }
 }

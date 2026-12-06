@@ -90,7 +90,7 @@ export const showAllUserGroupReviews = async (userID,movieID) => {
       AND reviews.movie_id = $2
       AND NOT reviews.group_id = '10000000-0000-8000-b000-000000000000'
       ORDER BY reviews.posted_date DESC;`,
-      [userID,movieID]
+    [userID,movieID]
   )
   return result.rows
 }

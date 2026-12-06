@@ -69,13 +69,13 @@ export default function GroupView() {
       }
 
       return (
-      <div className='group-review-list'>
-        {selectedGroupId === '' ? <p>Odotetaan</p> : (
-          groupContent === 'reviews'
-            ? <ReviewList groupId={selectedGroupId} />
-            : <MessageList groupId={selectedGroupId} refresh={refreshView}/>
-        )}
-      </div> )
+        <div className='group-review-list'>
+          {selectedGroupId === '' ? <p>Odotetaan</p> : (
+            groupContent === 'reviews'
+              ? <ReviewList groupId={selectedGroupId} />
+              : <MessageList groupId={selectedGroupId} refresh={refreshView}/>
+          )}
+        </div> )
     }
   }
 

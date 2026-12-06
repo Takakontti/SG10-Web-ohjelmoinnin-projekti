@@ -42,48 +42,48 @@ function AddUserToGroup({showPopUp, closePopUp, groupName, groupId}) {
 
   return(
     <>
-        <div className='group-creation-foundation'>
-            <div className='group-creation-form'>
-                <h2 className='title' >Lisää käyttäjä ryhmään</h2>
-                <Form onSubmit={handleSubmit}>
-                    <div className='group-creation-alert-field'>
-                        {errors.form && <Alert className='group-creation-error' variant="danger" role="alert">{errors.form}</Alert>}
-                        {success.form && <Alert className='group-creation-success' variant="success" role="alert">{success.form}</Alert>}
-                    </div>
-                    <div className='group-paragraph-container'>
-                        <p>Ryhmä:</p>
-                        <p>{groupName}</p>
-                    </div>
-                    <Form.Group className="group-creation-form-group">
-                        <Form.Label>Käyttäjän nimi:</Form.Label>
-                        <Form.Control
-                        className='group-input'
-                        id='input-field'
-                        type="text"
-                        placeholder="Nimi tai sähköposti tähän..."
-                        value={userName}
-                        onChange={(e) => {
-                            setUserName(e.target.value)
-                            // Tyhjentää errorit ja success messaget kun kenttään kirjoitetaan
-                            setErrors((currentErrors) => ({ ...currentErrors, form: undefined }))
-                            setSuccess((success) => ({ ...success, form: undefined }))
-                        }} />
-                    </Form.Group>
-                    <div className='group-create-buttons-container'>
-                        <Button className="group-create-buttons" onClick={closePopUp}>Takaisin</Button>
-                        <Button variant="primary" type="submit" 
-                            className="group-create-buttons"
-                            onClick={() => {
-                                // Tyhjentää success kentän jotta voit tehdä monta ryhmää ilman että success field on kokoajan näkyvillä
-                                setSuccess((success) => ({ ...success, form: undefined }))
-                            }}
-                            disabled={isInviting}>
-                                {isInviting ? 'Kutsutaan...' : 'Kutsu'}
-                        </Button>
-                    </div>
-                </Form>
+      <div className='group-creation-foundation'>
+        <div className='group-creation-form'>
+          <h2 className='title' >Lisää käyttäjä ryhmään</h2>
+          <Form onSubmit={handleSubmit}>
+            <div className='group-creation-alert-field'>
+              {errors.form && <Alert className='group-creation-error' variant="danger" role="alert">{errors.form}</Alert>}
+              {success.form && <Alert className='group-creation-success' variant="success" role="alert">{success.form}</Alert>}
             </div>
+            <div className='group-paragraph-container'>
+              <p>Ryhmä:</p>
+              <p>{groupName}</p>
+            </div>
+            <Form.Group className="group-creation-form-group">
+              <Form.Label>Käyttäjän nimi:</Form.Label>
+              <Form.Control
+                className='group-input'
+                id='input-field'
+                type="text"
+                placeholder="Nimi tai sähköposti tähän..."
+                value={userName}
+                onChange={(e) => {
+                  setUserName(e.target.value)
+                  // Tyhjentää errorit ja success messaget kun kenttään kirjoitetaan
+                  setErrors((currentErrors) => ({ ...currentErrors, form: undefined }))
+                  setSuccess((success) => ({ ...success, form: undefined }))
+                }} />
+            </Form.Group>
+            <div className='group-create-buttons-container'>
+              <Button className="group-create-buttons" onClick={closePopUp}>Takaisin</Button>
+              <Button variant="primary" type="submit" 
+                className="group-create-buttons"
+                onClick={() => {
+                  // Tyhjentää success kentän jotta voit tehdä monta ryhmää ilman että success field on kokoajan näkyvillä
+                  setSuccess((success) => ({ ...success, form: undefined }))
+                }}
+                disabled={isInviting}>
+                {isInviting ? 'Kutsutaan...' : 'Kutsu'}
+              </Button>
+            </div>
+          </Form>
         </div>
+      </div>
     </>
   )
 }
