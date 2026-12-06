@@ -14,6 +14,23 @@ const getGroupUsernames = async (groupId) => {
   return result.rows.map((row) => row.username)
 }
 
+const getGroupUsernamesExcludingSelf = async (groupId, userId) => {
+  const result = await pool.query(
+    `WITH get_group_user_id AS(
+      SELECT user_id
+      FROM group_members
+      WHERE group_id = $1
+    )
+    SELECT username
+    FROM users
+    RIGHT JOIN get_group_user_id ON users.id = get_group_user_id.user_id
+    WHERE NOT users.id = $2`,
+    [groupId, userId]
+  )
+
+  return result.rows.map((row) => row.username)
+}
+
 const getUserGroups = async (userId) => {
   const result = await pool.query(
     `SELECT id, group_name AS name
@@ -101,8 +118,8 @@ const inviteNewUser = async (userName, groupId) => { // WITH "Blank" AS makes a 
       SELECT id FROM users WHERE username = $1 or email = $1
     )
     INSERT INTO group_members (user_id, group_id, is_admin)
-    SELECT u.id, $2, 'f'
-    FROM get_user_id u`,
+    SELECT get_user_id.id, $2, 'f'
+    FROM get_user_id`,
     [userName, groupId]
   )
 
@@ -119,8 +136,35 @@ const deleteGroup = async (groupId) => {
   return result.rows[0]
 }
 
+const leaveGroup = async (groupId, userId) => {
+  const result = await pool.query(
+    `DELETE FROM group_members
+    WHERE group_id = $1 AND user_id = $2`,
+    [groupId, userId]
+  )
+
+  return result.rowCount > 0
+}
+
+const kickUserFromGroup = async (groupId, userName) => {
+  const result = await pool.query(
+    `WITH target_user AS(
+      SELECT id 
+      FROM users
+      WHERE username = $2
+    )
+    DELETE FROM group_members
+    USING target_user
+    WHERE group_id = $1 AND user_id = target_user.id`,
+    [groupId, userName]
+  )
+
+  return result.rowCount > 0
+}
+
 export { 
   getGroupUsernames,
+  getGroupUsernamesExcludingSelf,
   getUserGroups,
   isGroupAdmin,
   isGroupMember,
@@ -128,5 +172,7 @@ export {
   makeNewGroup,
   inviteNewUser,
   deleteGroup,
-  checkGroupExistence
+  checkGroupExistence,
+  leaveGroup,
+  kickUserFromGroup
 }

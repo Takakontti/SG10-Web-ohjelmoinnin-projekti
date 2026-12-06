@@ -1,5 +1,16 @@
-import { checkForExistingUser, getIdByUser } from '../models/user.js'
-import { getGroupUsernames, getUserGroups, createGroupMovieList, makeNewGroup, inviteNewUser, deleteGroup, isGroupMember } from '../models/group.js'
+import { getIdByUser } from '../models/user.js'
+import { 
+  getGroupUsernames,
+  getUserGroups,
+  getGroupUsernamesExcludingSelf,
+  createGroupMovieList,
+  makeNewGroup,
+  inviteNewUser,
+  deleteGroup,
+  isGroupMember,
+  leaveGroup,
+  kickUserFromGroup
+} from '../models/group.js'
 import * as uuid from 'uuid'
 
 const getGroupUsers = async (req, res, next) => {
@@ -20,6 +31,18 @@ const getGroupUsers = async (req, res, next) => {
     try {
       const groups = await getUserGroups(req.user.id)
       return res.status(200).json({ groups })
+    } catch (error) {
+      return next(error)
+    }
+  }
+
+const getGroupUsersExcludingSelf = async (req, res, next) => {
+    const { groupId } = req.params
+    const userId = req.user.id
+  
+    try {
+      const usernames = await getGroupUsernamesExcludingSelf(groupId, userId)
+      return res.status(200).json({ usernames })
     } catch (error) {
       return next(error)
     }
@@ -112,4 +135,64 @@ const deleteSelectedGroup = async (req, res, next) => {
   }
 }
 
-export { getGroupUsers, getAvailableGroups, createMovieList, createNewGroup, inviteUser, deleteSelectedGroup }
+const leaveFromGroup = async (req, res, next) => {
+  const { groupId } = req.params
+  const userId = req.user.id
+
+  if (!groupId.trim()) {
+    return res.status(422).json({ message: 'Ryhmä vaaditaan.' })
+  }
+
+  if (!userId.trim()) {
+    return res.status(422).json({ message: 'Et ole käyttäjä.' })
+  }
+
+  try {
+    const result = await leaveGroup(groupId, userId)
+
+    if (!result) {
+      return res.status(409).json({ message: 'Et ole ryhmän jäsen.' })
+    }
+
+    return res.status(201).json({ message: 'Ryhmästä lähdetty onnistuneesti' })
+  } catch (error) {
+    next(error)
+  }
+}
+
+const kickUser = async (req, res, next) => {
+  const { groupId } = req.params
+  const { userName } = req.params
+
+  if (!groupId.trim()) {
+    return res.status(422).json({ message: 'Ryhmä vaaditaan.' })
+  }
+
+  if (!userName.trim()) {
+    return res.status(422).json({ message: 'Valitse käyttäjä.' })
+  }
+
+  try {
+    const result = await kickUserFromGroup(groupId, userName)
+
+    if (!result) {
+      return res.status(409).json({ message: 'Jäsen ei ole ryhmässä.' })
+    }
+
+    return res.status(201).json({ message: 'Jäsen poistettu ryhmästä onnistuneesti' })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export {
+  getGroupUsers,
+  getAvailableGroups,
+  getGroupUsersExcludingSelf,
+  createMovieList,
+  createNewGroup,
+  inviteUser,
+  deleteSelectedGroup,
+  leaveFromGroup,
+  kickUser
+}
