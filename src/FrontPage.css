@@ -81,5 +81,6 @@
   .main-container{
     position: relative;
     margin-right: 5rem;
+    min-height: 60rem; /*This is for the "See own reviews" page so it doesnt just shrink to nothing if you arent logged in*/
   }
 }

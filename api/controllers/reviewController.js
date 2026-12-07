@@ -1,4 +1,4 @@
-import { createReview, showReview, showGroupReviews, showAllUserGroupReviews } from '../models/review.js'
+import { createReview, showReview, showGroupReviews, showAllUserGroupReviews, getUserOwnReviews } from '../models/review.js'
 
 const postReview = async (req, res, next) => {
     const {
@@ -77,6 +77,16 @@ export const getAllUserGroupReviews = async (req,res,next) => {
     const reviewData = await showAllUserGroupReviews(req.user.id,req.params.id)
     return res.status(200).json({message: 'User group reviews fetch success', review: reviewData})
   } catch (err) {
+    next(err)
+  }
+}
+
+export const getOwnReviews = async (req, res, next) => {
+  const userId = req.user.id
+  try {
+    const ownReviews = await getUserOwnReviews(userId)
+    return res.status(200).json({ message: 'Fetch Success', review: ownReviews})
+  } catch(err) {
     next(err)
   }
 }
