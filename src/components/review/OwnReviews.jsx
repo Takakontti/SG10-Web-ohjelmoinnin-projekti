@@ -35,41 +35,40 @@ function OwnReviews() {
                 <div className='movie-review-list-container'>
                     <h1>Omat arvostelut</h1>
                     {reviews.map((review) => {
-                    const title = reviews.movie_title || `Elokuva ${reviews.movie_id}`
-                    const originalTitle = reviews.movie_original_title
-                    const releaseYear = reviews.movie_release_year
-                    const postedDate = new Date(reviews.posted_date).toLocaleDateString('fi-FI')
+                    const title = review.movie_title || `Elokuva ${review.movie_id}`
+                    const originalTitle = review.movie_original_title
+                    const releaseYear = review.movie_release_year
+                    const postedDate = new Date(review.posted_date).toLocaleDateString('fi-FI')
 
                     return (
-                        <li className='movie-review' /*ADD SOME KEY HERE*/>
-                        <h2 className='review-username'>{review.username || 'Käyttäjä'}</h2>
-                        <div className='review-card'>
-                        {postedDate && <time className='review-post-date'>{postedDate}</time>}
-                        <img
-                            className='review-poster'
-                            src={review.movie_poster_path || 'src/assets/posterNotFound.png'}
-                            alt={`${title} poster`}
-                        />
-                        <div className='review-movie-rating'>
-                            <div className='review-movie-details'>
-                            <div className='review-title-row'>
-                                <h3>{title}</h3>
-                                {releaseYear && <span className='review-release-year'>({releaseYear})</span>}
-                            </div>
-                            {originalTitle && <p className='review-original-title'>{originalTitle}</p>}
-                            </div>
-                            <div className='review-stars' role='img'>
-                            {STARS.map((star) => (
-                                <i
-                                className={`bi ${getStarIcon((review.stars / 2), star)} star-rating-icon`}
-                                key={star}
-                                aria-hidden='true'
+                        <li className='review' /*ADD SOME KEY HERE*/>
+                            <div className='review-card'>
+                                {postedDate && <time className='review-post-date'>{postedDate}</time>}
+                                <img
+                                    className='review-poster'
+                                    src={review.movie_poster_path || 'src/assets/posterNotFound.png'}
+                                    alt={`${title} poster`}
                                 />
-                            ))}
+                                <div className='review-movie-rating'>
+                                    <div className='review-movie-details'>
+                                    <div className='review-title-row'>
+                                        <h3>{title}</h3>
+                                        {releaseYear && <span className='review-release-year'>({releaseYear})</span>}
+                                    </div>
+                                    {originalTitle && <p className='review-original-title'>{originalTitle}</p>}
+                                    </div>
+                                    <div className='review-stars' role='img'>
+                                    {STARS.map((star) => (
+                                        <i
+                                        className={`bi ${getStarIcon((review.stars / 2), star)} star-rating-icon`}
+                                        key={star}
+                                        aria-hidden='true'
+                                        />
+                                    ))}
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        </div>
-                        <p className='review-comment'>{review.review}</p>
+                            <p className='review-comment'>{review.review}</p>
                         </li>
                     )
                     })}

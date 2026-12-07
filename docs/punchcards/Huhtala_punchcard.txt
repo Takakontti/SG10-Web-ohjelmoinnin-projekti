@@ -244,6 +244,6 @@ Merge into main ?? - ??
 07/12
 
 Starting on adding star button functionality 21:00 - 22:30
-(Added a crude implementation of seeing your own reviews, still doesn't work 100%)
+(Added a crude implementation of seeing your own reviews, Only problem is the dots on the side of the list, list style none probably fixes that)
 
 -----------------------------------------------------------------------------------------------------------------
