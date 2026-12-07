@@ -97,3 +97,13 @@ export const showAllUserGroupReviews = async (userID,movieID) => {
   )
   return result.rows
 }
+
+export const getUserOwnReviews = async (userID) => {
+  const result = await pool.query(
+    `SELECT *
+    FROM reviews
+    WHERE user_id = $1`,
+    [userID]
+  )
+  return result.rows
+}

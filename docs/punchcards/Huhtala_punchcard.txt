@@ -238,3 +238,12 @@ Starting on group settings, leaving and adding error handling to group invitatio
 Cranking out things 18:30 - 23:00
 
 Merge into main ?? - ??
+
+-----------------------------------------------------------------------------------------------------------------
+
+07/12
+
+Starting on adding star button functionality 21:00 - 22:30
+(Added a crude implementation of seeing your own reviews, still doesn't work 100%)
+
+-----------------------------------------------------------------------------------------------------------------
