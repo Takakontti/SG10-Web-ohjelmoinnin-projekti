@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import axios from 'axios'
 import './CreateMovieList.css'
-import NavBar from './NavBar'
+import NavBar from '../NavBar.jsx'
 
 export default function CreateMovieList() {
   const navigate = useNavigate()
