@@ -1,4 +1,4 @@
-import { createReview, showReview, showGroupReviews, showAllUserGroupReviews, getUserOwnReviews } from '../models/review.js'
+import { createReview, showReview, showGroupReviews, showAllUserGroupReviews, getUserOwnReviews, removeReview } from '../models/review.js'
 
 const postReview = async (req, res, next) => {
     const {
@@ -88,5 +88,22 @@ export const getOwnReviews = async (req, res, next) => {
     return res.status(200).json({ message: 'Fetch Success', review: ownReviews})
   } catch(err) {
     next(err)
+  }
+}
+
+export const removeUserReview = async (req, res, next) => {
+  const userId = req.user.id
+  const reviewId = req.params.reviewId
+
+  try {
+    const response = await removeReview(reviewId, userId)
+    
+    if(!response) {
+      return res.status(409).json({ message: 'Delete non successful' })
+    }
+
+    return res.status(200).json({ message: 'Delete Success' })
+  } catch(error) {
+    next(error)
   }
 }

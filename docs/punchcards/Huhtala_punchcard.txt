@@ -247,3 +247,11 @@ Starting on adding star button functionality 21:00 - 22:30
 (Added a crude implementation of seeing your own reviews, Only problem is the dots on the side of the list, list style none probably fixes that)
 
 -----------------------------------------------------------------------------------------------------------------
+
+08/12 (The date is actually 09/12 but who cares im living in 08/12)
+
+Making api routes for review changes 00:00 - 03:00 (09/12 morning)
+
+Made some css changes for consistency - || -
+
+-----------------------------------------------------------------------------------------------------------------

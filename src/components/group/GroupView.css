@@ -10,6 +10,7 @@
   overflow: auto;
   overflow-x: scroll;
   scroll-snap-type: x mandatory;
+  border: var(--border-5);
   border-radius: 5px;
   box-shadow: 0 0 10px var(--color-p-red);
   background-color: var(--main-bg-color);
