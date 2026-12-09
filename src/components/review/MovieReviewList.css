@@ -6,6 +6,18 @@
   height: min-content;
 }
 
+.movie-review-list-container h1 {
+  margin-bottom: 15px;
+}
+
+#own-review-list-container {
+  padding: 0;
+}
+
+#review-error-form-settings {
+  margin-top: 15px;
+}
+
 #user-specific-groups {
   box-shadow: 0 0 10px color-mix(in srgb, var(--color-p-red) 25%, var(--main-bg-color) 75%);;
 }

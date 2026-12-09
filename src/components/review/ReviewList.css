@@ -3,6 +3,24 @@
   background-color: var(--Ribbon);
 }
 
+#own-review {
+  list-style: none;
+}
+
+.review-button-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  place-content: center center;
+  gap: 5px;
+  right: 1rem;
+  top: 2.75rem;
+}
+
+#review-button {
+  max-width: 100%;
+}
+
 .review-card {
   position: relative;
   display: grid;

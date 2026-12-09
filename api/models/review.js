@@ -100,10 +100,16 @@ export const showAllUserGroupReviews = async (userID,movieID) => {
 
 export const getUserOwnReviews = async (userID) => {
   const result = await pool.query(
-    `SELECT *
-    FROM reviews
-    WHERE user_id = $1`,
+    `SELECT * FROM reviews WHERE user_id = $1`,
     [userID]
   )
   return result.rows
+}
+
+export const removeReview = async (reviewId) => {
+  const result = await pool.query(
+    `DELETE FROM reviews WHERE id = $1`,
+    [reviewId]
+  )
+  return result.rowCount > 0
 }
