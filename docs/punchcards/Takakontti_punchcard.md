@@ -195,3 +195,33 @@ Yht 1h 15m
 
 - 18:45-19:45 viestien lähetys frontend
 - 19:45-20:15 Ryhmänäkymän korjaus
+
+Yht 1h 30m
+
+## 07.12.2026
+
+- 13:30-14:10 sprint meeting
+
+Yht 40m
+
+## 08.12.2026
+
+- 03:00-06:00 elokuvalistan luomisen ui päivityksiä.
+- 15:00-17:00 tietokanta muutokset luettujen viestien näyttämiseen + uusien viestien näyttämisen suunnittelu.
+
+Yht 5h
+
+## 09.12.2026
+
+- 07:00-10:00 luettujen viestien näyttämisen api koodaus.
+- 14:00-15:15 luettujen viestien näyttämisen api koodaus.
+- 16:15-17:30 luettujen viestien näyttämisen frontend koodaus.
+- 21:00-23:30 luettujen viestien näyttämisen frontend koodaus.
+
+Yht 8h
+
+## 10.12.2026
+
+- 03:45-04:45 luettujen viestien näyttämisen viimeistely.
+
+Yht 1h

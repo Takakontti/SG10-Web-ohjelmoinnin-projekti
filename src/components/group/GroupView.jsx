@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useNavigate, useLocation } from 'react-router'
 import axios from 'axios'
 import './GroupView.css'
@@ -26,6 +26,15 @@ export default function GroupView() {
   const [groupSettingsPopUp, setGroupSettingsPopUp] = useState(false)
   const [refreshView, setRefreshView] = useState(0)
   const [refreshProp, setRefreshProp] = useState(false)
+
+  // Have to use a callback so this doesn't get stuck in a loop. Looks stupid IK.
+  const handleMessagesRead = useCallback((groupId) => {
+    setGroups((currentGroups) => currentGroups.map((group) => (
+      group.id === groupId 
+      ? { ...group, hasUnreadMessages: false } 
+      : group
+    )))
+  }, [])
 
   function groupNames(value) {
     const selectedGroup = groups.find((group) => group.id === value)
@@ -73,7 +82,7 @@ export default function GroupView() {
           {selectedGroupId === '' ? <p>Odotetaan</p> : (
             groupContent === 'reviews'
               ? <ReviewList groupId={selectedGroupId} />
-              : <MessageList groupId={selectedGroupId} refresh={refreshView}/>
+              : <MessageList groupId={selectedGroupId} refresh={refreshView} onMessagesRead={handleMessagesRead}/>
           )}
         </div> )
     }
@@ -163,9 +172,11 @@ export default function GroupView() {
                   className='group-select-btn'
                   onClick={() => groupNames(group.id)}
                   disabled={groupsLoading}
+                  title={`${group.name}`}
                 >
                   {Array.from(group.name)[0].toUpperCase()} 
-                  {/* We could make this order by group creation date, tho that needs backend changes. Right now it looks kind of stupid as some newly created groups just appear in the middle of the list. */}
+                  {Array.from(group.name)[1]?.toLowerCase()}
+                  {group.hasUnreadMessages && <div className='group-unread-indicator' aria-hidden='true' />}
                 </button>
               ))}
             </div>

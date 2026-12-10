@@ -1,4 +1,5 @@
 import { createMessage, getMessages } from '../models/message.js'
+import { updateGroupMemberLastReadAt } from '../models/group.js'
 
 const postMessage = async (req, res, next) => {
   const message = req.body.message 
@@ -28,6 +29,10 @@ const getMessageList = async (req, res, next) => {
   try {
     const messages = await getMessages(req.params.groupId, limit + 1, offset)
     const hasMore = messages.length > limit
+
+    if (offset === 0) {
+      await updateGroupMemberLastReadAt(req.params.groupId, req.user.id)
+    }
 
     return res.status(200).json({ messages: messages.slice(0, limit), hasMore })
   } catch (error) {
