@@ -2,6 +2,7 @@ import { getIdByUser } from '../models/user.js'
 import { 
   getGroupUsernames,
   getUserGroups,
+  getUserReviewGroups,
   getGroupUsernamesExcludingSelf,
   createGroupMovieList,
   makeNewGroup,
@@ -30,6 +31,14 @@ const getGroupUsers = async (req, res, next) => {
   getAvailableGroups = async (req, res, next) => {
     try {
       const groups = await getUserGroups(req.user.id)
+      return res.status(200).json({ groups })
+    } catch (error) {
+      return next(error)
+    }
+  },
+  getAvailableReviewGroups = async (req, res, next) => {
+    try {
+      const groups = await getUserReviewGroups(req.user.id)
       return res.status(200).json({ groups })
     } catch (error) {
       return next(error)
@@ -188,6 +197,7 @@ const kickUser = async (req, res, next) => {
 export {
   getGroupUsers,
   getAvailableGroups,
+  getAvailableReviewGroups,
   getGroupUsersExcludingSelf,
   createMovieList,
   createNewGroup,

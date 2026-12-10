@@ -16,7 +16,8 @@ create table group_members(
 	id UUID primary key default gen_random_uuid(),
 	user_id UUID references users(id) on delete cascade,
 	group_id UUID references movie_groups(id) on delete cascade,
-	is_admin BOOLEAN not null default FALSE
+	is_admin BOOLEAN not null default FALSE,
+	last_read_at TIMESTAMPTZ not null default current_timestamp
 );
 
 create table messages(

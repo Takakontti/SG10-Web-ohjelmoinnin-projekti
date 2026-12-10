@@ -31,7 +31,28 @@ const getGroupUsernamesExcludingSelf = async (groupId, userId) => {
   return result.rows.map((row) => row.username)
 }
 
+// Warning! BS ahead!
 const getUserGroups = async (userId) => {
+  const result = await pool.query(
+    `SELECT groups.id, groups.group_name AS name,
+       (member.user_id IS NOT NULL AND EXISTS (
+         SELECT 1
+         FROM messages
+         WHERE messages.group_id = groups.id
+           AND messages.created_at > member.last_read_at
+      )) AS "hasUnreadMessages"
+     FROM movie_groups AS groups
+     LEFT JOIN group_members AS member
+       ON member.group_id = groups.id AND member.user_id = $1
+     WHERE member.user_id IS NOT NULL
+     ORDER BY groups.group_name`,
+    [userId]
+  )
+
+  return result.rows
+}
+
+const getUserReviewGroups = async (userId) => {
   const result = await pool.query(
     `SELECT id, group_name AS name
 		 FROM movie_groups
@@ -42,7 +63,6 @@ const getUserGroups = async (userId) => {
 				 WHERE user_id = $1
 			 )
 		 ORDER BY group_name = 'Julkinen' DESC, group_name`,
-    // ^ Tää järjestää ryhmät niin että public on aina ensinmäinen ja loput aakkosjärjestykseen.
     [userId]
   )
 
@@ -83,6 +103,15 @@ const isGroupMember = async (groupId, userId) => {
   )
 
   return result.rowCount > 0
+}
+
+const updateGroupMemberLastReadAt = async (groupId, userId) => {
+  await pool.query(
+    `UPDATE group_members
+     SET last_read_at = CURRENT_TIMESTAMP
+     WHERE group_id = $1 AND user_id = $2`,
+    [groupId, userId]
+  )
 }
 
 const createGroupMovieList = async (groupId, listName) => {
@@ -166,8 +195,10 @@ export {
   getGroupUsernames,
   getGroupUsernamesExcludingSelf,
   getUserGroups,
+  getUserReviewGroups,
   isGroupAdmin,
   isGroupMember,
+  updateGroupMemberLastReadAt,
   createGroupMovieList,
   makeNewGroup,
   inviteNewUser,
