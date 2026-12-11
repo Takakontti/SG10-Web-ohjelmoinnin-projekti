@@ -116,7 +116,7 @@ export const removeReview = async (reviewId) => {
 
 export const updateReview = async (stars, reviewContent, reviewId, userId) => {
   const result = await pool.query(
-    `UPDATE reviews SET stars = $1, review = $2,  WHERE id = $3 AND user_id = $4`, //Should probably also update the posted_date
+    `UPDATE reviews SET stars = $1, review = $2 WHERE id = $3 AND user_id = $4`, //Should probably also update the posted_date
     [stars, reviewContent, reviewId, userId]
   )
   return result.rowCount > 0

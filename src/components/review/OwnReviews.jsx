@@ -50,7 +50,7 @@ function OwnReviews() {
 
     setReviews(reviews.map(review =>
         review.id === reviewId
-        ? { ...review, stars: rating, review: editedReview }
+        ? { ...review, stars: rating * 2, review: editedReview }
         : review
     ))
 
