@@ -14,7 +14,7 @@ export default function MoviePage() {
   }) // Interesting syntax
   const [refreshProp,setRefreshProp] = useState(0)
   const [error,setError] = useState('')
-  const [groupIDs,setGroupIDs] = useState('')
+  const [hasUserGroups,setHasUserGroups] = useState(false)
   const movieSearchPhrase = searchParams.get('id') //64690
   const navigate = useNavigate()
 
@@ -38,12 +38,9 @@ export default function MoviePage() {
     
     async function checkAuth() {  
       try {
-        const response = await axios.get('api/groups/user-groups')
-        // Stupid workaround for not having a dedicated auth route
-        const mappedGroups = response.data.groups.map(groupID => groupID.id)
-        const exclusiveGroups = mappedGroups.slice(1)
-        const groupString = '\'' + exclusiveGroups.join('\',\'') + '\''
-        setGroupIDs(groupString)
+        // This should be less stupid now since we don't return the public group in this route now.
+        const response = await axios.get('/api/groups/user-groups')
+        setHasUserGroups(response.data.groups.length > 0)
       }catch (err) {
         console.error('Failed to check user authentication:', err)
       }
@@ -95,7 +92,7 @@ export default function MoviePage() {
   }
 
   function handlePublicUser(){
-    if(groupIDs === ''){
+    if(!hasUserGroups){
       return(
         <div className='movie-review-container'>
           <MovieReviewList movieId={movieSearchPhrase} refreshProp={refreshProp}/>

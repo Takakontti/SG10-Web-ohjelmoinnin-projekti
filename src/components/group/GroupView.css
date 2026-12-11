@@ -101,6 +101,7 @@
 }
 
 .group-select-btn {
+  position: relative;
   display: flex;
   place-content: center;
   align-items: center;
@@ -112,6 +113,16 @@
   cursor: pointer;
   font-size: large;
   font-weight: 600;
+}
+
+.group-unread-indicator {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-p-red);
 }
 
 .group-chat-button-container {
