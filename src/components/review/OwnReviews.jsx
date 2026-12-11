@@ -20,19 +20,21 @@ function OwnReviews() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    setErrors('')
-    setSuccess('')
+    setSuccess({ form: undefined }) // This flushes error and success forms so we dont get both shown to the end user at once.
+    setErrors({ form: undefined })
     const reviewId = selectedReview.id
-    let oldReviewText
 
     if (rating === 0) return
 
     // This and the IF below it just check if you made any changes to the review or not
-    for (let i = 0; i < reviews.length; i++) {
-        if (reviews[i].id === reviewId) {
-            oldReviewText = reviews[i].review
+    function handleChange(){
+        for (let i = 0; i < reviews.length; i++) {
+            if (reviews[i].id === reviewId) {
+                return reviews[i].review
+            }
         }
     }
+    const oldReviewText = handleChange()
 
     if (rating === oldRating && editedReview === oldReviewText) {
         setErrors({ form: 'Tee vähintään yksi muutos arvosteluun.' })
@@ -52,7 +54,6 @@ function OwnReviews() {
         : review
     ))
 
-      setErrors({ form: undefined })
       setSuccess({ form: `Arvostelu päivitetty onnistuneesti.` })
     } catch (error) {
       console.error('Failed to submit review:', error)
@@ -64,7 +65,7 @@ function OwnReviews() {
     if(editFormPopUp) {
 
         return (
-            <div className='review-form-container'>
+            <div id='own-review-form-container' className='review-form-container'>
             <h2 className='review-title'>Päivitä arvostelu</h2>
             <form onSubmit={handleSubmit}>
                 <div className='review-stars-box'>
@@ -119,7 +120,7 @@ function OwnReviews() {
         return (
             <div id='own-review-list-container' className='movie-review-list-container'>
                 <h1>Omat arvostelut</h1>
-                <ul>
+                <ul id='own-review'>
                 {reviews.map((review) => {
                 const title = review.movie_title || `Elokuva ${review.movie_id}`
                 const originalTitle = review.movie_original_title
@@ -220,7 +221,7 @@ function OwnReviews() {
 
         <NavBar />
 
-        <div className='main-container'>
+        <div id='own-review-container' className='main-container'>
             {showEditForm()}
         </div>
     </div>

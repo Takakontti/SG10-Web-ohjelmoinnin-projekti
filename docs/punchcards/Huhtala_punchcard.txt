@@ -261,3 +261,8 @@ Made some css changes for consistency - || -
 Making the api route + frontend for review editing 06:00 - 08:00
 
 -----------------------------------------------------------------------------------------------------------------
+
+11/12
+
+Made own reviews phone compatible 01:30 - 02:00
+

@@ -7,6 +7,12 @@
   color: var(--main-h1-color);
 }
 
+#own-review-form-container {
+  position: absolute;
+  top: 30%;
+  width: 50%;
+}
+
 .review-title {
   text-align: center;
 }
@@ -94,4 +100,11 @@
 
 .submit-success {
   color: var(--success-color);
+}
+
+@media (max-width: 450px) {
+  #own-review-form-container {
+    position: unset;
+    width: 90%;
+  }
 }

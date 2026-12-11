@@ -84,3 +84,10 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   white-space: pre-wrap;
 }
+
+@media (max-width: 450px) {
+  #own-review-list-container {
+    position: relative;
+    left: 10px;
+  }
+}
