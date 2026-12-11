@@ -16,6 +16,6 @@ router.get('/ownReviews', requireAuth, getOwnReviews)
 
 router.delete('/delete/:reviewId', requireAuth, removeUserReview)
 
-router.put('/put/update/:reviewId', requireAuth, updateUserReview)
+router.put('/update/:reviewId', requireAuth, updateUserReview)
 
 export default router

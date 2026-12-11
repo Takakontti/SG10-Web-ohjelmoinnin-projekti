@@ -43,7 +43,7 @@ function OwnReviews() {
 
     try {
       // API tallentaa tähdet kokonaisina numeroina 0:n ja 10:n välillä.
-      await axios.put(`/api/reviews/put/update/${reviewId}`, {
+      await axios.put(`/api/reviews/update/${reviewId}`, {
         stars: rating * 2,
         reviewText: editedReview
       })

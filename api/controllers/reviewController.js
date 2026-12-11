@@ -118,7 +118,7 @@ export const updateUserReview = async (req, res, next) => {
     const response = await updateReview(stars, review, reviewId, userId)
     
     if(!response) {
-      return res.status(409).json({ message: 'Update non successful' })
+      return res.status(409).json({ message: 'Update not successful' })
     }
 
     return res.status(200).json({ message: 'Update Success' })
