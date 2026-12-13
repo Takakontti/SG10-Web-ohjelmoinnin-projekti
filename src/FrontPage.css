@@ -24,6 +24,10 @@
   color: var(--main-h1-color);
 }
 
+#own-review-container {
+  padding: 0.5rem;
+}
+
 .main-foundation {
   position: relative;
   display: inline-flex;
