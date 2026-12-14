@@ -1,0 +1,41 @@
+.group-movie-lists-status {
+  color: var(--small-text-color);
+}
+
+.group-movie-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding-top: 0;
+  padding-left: 0.5rem;
+  overflow-y: auto;
+}
+
+.group-movie-list-card {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 1rem;
+  padding: 1rem;
+  border: var(--border-6);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--group-button-bg) 35%, var(--main-bg-color-2) 65%);
+  box-shadow: 0 0 5px var(--box-shadow-3);
+}
+
+.group-movie-list-card i {
+  color: var(--color-p-red);
+  font-size: 1.5rem;
+}
+
+.group-movie-list-card h2 {
+  margin: 0;
+  color: var(--main-h1-color);
+  font-size: 1.1rem;
+}
+
+.group-movie-list-card time {
+  color: var(--small-text-color);
+  font-size: 0.85rem;
+}

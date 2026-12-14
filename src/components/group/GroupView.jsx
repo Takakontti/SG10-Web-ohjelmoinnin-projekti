@@ -10,6 +10,7 @@ import GroupCreation from './GroupCreation'
 import AddUserToGroup from './AddUserToGroup'
 import GroupSettings from './GroupSettings'
 import MessagePost from '../message/MessagePost'
+import GroupMovieLists from '../list/GroupMovieLists'
 
 export default function GroupView() {
   const navigate = useNavigate()
@@ -20,7 +21,7 @@ export default function GroupView() {
   const [groupsLoading, setGroupsLoading] = useState(true)
   const [groupsError, setGroupsError] = useState('')
   const [groupName, setGroupName] = useState('')
-  const [groupContent, setGroupContent] = useState('reviews')
+  const [groupContent, setGroupContent] = useState(location.state?.groupContent || 'reviews')
   const [creationPopUp, setCreationPopUp] = useState(false)
   const [addUserPopUp, setAddUserPopUp] = useState(false)
   const [groupSettingsPopUp, setGroupSettingsPopUp] = useState(false)
@@ -79,10 +80,13 @@ export default function GroupView() {
 
       return (
         <div className='group-review-list'>
+          {/* Oh no */}
           {selectedGroupId === '' ? <p>Odotetaan</p> : (
             groupContent === 'reviews'
               ? <ReviewList groupId={selectedGroupId} />
-              : <MessageList groupId={selectedGroupId} refresh={refreshView} onMessagesRead={handleMessagesRead}/>
+              : groupContent === 'messages'
+                ? <MessageList groupId={selectedGroupId} refresh={refreshView} onMessagesRead={handleMessagesRead}/>
+                : <GroupMovieLists groupId={selectedGroupId} refresh={refreshView} />
           )}
         </div> )
     }
@@ -204,6 +208,8 @@ export default function GroupView() {
               <button
                 type='button'
                 className='group-buttons'
+                title='Arvostelut'
+                aria-pressed={groupContent === 'reviews'}
                 onClick={() => setGroupContent('reviews')}
               >
                 <i className="bi bi-star-fill" aria-hidden="true" />
@@ -211,13 +217,26 @@ export default function GroupView() {
               <button
                 type='button'
                 className='group-buttons'
+                title='Viestit'
+                aria-pressed={groupContent === 'messages'}
                 onClick={() => setGroupContent('messages')}
               >
                 <i className="bi bi-chat-left-text-fill" aria-hidden="true" />
               </button>
+              <button
+                type='button'
+                className='group-buttons'
+                title='Listat'
+                aria-pressed={groupContent === 'lists'}
+                onClick={() => setGroupContent('lists')}
+              >
+                <i className="bi bi-collection-play-fill" aria-hidden="true" />
+              </button>
             </div>
             {showChatPopUps()}
-            <MessagePost groupId={selectedGroupId} onMessageSent={() => setRefreshView((current) => current + 1)} />
+            {groupContent === 'messages' && (
+              <MessagePost groupId={selectedGroupId} onMessageSent={() => setRefreshView((current) => current + 1)} />
+            )}
           </div>
 
           <div id='participants' className='action group-chat-participants'>

@@ -223,5 +223,21 @@ Yht 8h
 ## 10.12.2026
 
 - 03:45-04:45 luettujen viestien näyttämisen viimeistely.
+- 20:15-23:30 SSE backend opiskelu.
 
-Yht 1h
+Yht 3h 15m
+
+## 11.12.2026
+
+- 04:30-05:30 Elokuva listan hakeminen backend koodaus.
+- 05:30-07:15 Elokuva listan hakeminen frontend koodaus.
+
+Yht 2h 45m
+
+## 12.12.2026
+
+- 06:30-10:00 Elokuva listan hakeminen frontend koodaus.
+
+## 14.12.2026
+
+- 08:15-10:45 Elokuva listan hakeminen frontend koodaus.

@@ -5,6 +5,7 @@ import {
   getUserReviewGroups,
   getGroupUsernamesExcludingSelf,
   createGroupMovieList,
+  getGroupMovieLists,
   makeNewGroup,
   inviteNewUser,
   deleteGroup,
@@ -69,6 +70,17 @@ const createMovieList = async (req, res, next) => {
     const list = await createGroupMovieList(groupId, listName)
 
     return res.status(201).json({ message: 'Movie list created successfully', list })
+  } catch (error) {
+    return next(error)
+  }
+}
+
+const getMovieLists = async (req, res, next) => {
+  const { groupId } = req.params
+
+  try {
+    const lists = await getGroupMovieLists(groupId)
+    return res.status(200).json({ lists })
   } catch (error) {
     return next(error)
   }
@@ -200,6 +212,7 @@ export {
   getAvailableReviewGroups,
   getGroupUsersExcludingSelf,
   createMovieList,
+  getMovieLists,
   createNewGroup,
   inviteUser,
   deleteSelectedGroup,

@@ -5,6 +5,7 @@ import {
   getAvailableReviewGroups,
   getGroupUsersExcludingSelf,
   createMovieList,
+  getMovieLists,
   createNewGroup,
   inviteUser,
   deleteSelectedGroup,
@@ -29,6 +30,8 @@ router.get('/user-groups', requireAuth, getAvailableGroups)
 router.get('/review-groups', requireAuth, getAvailableReviewGroups)
 
 router.post('/:groupId/lists/create', requireAuth, requireGroupAdmin, createMovieList)
+
+router.get('/:groupId/lists', requireAuth, requireGroupMember, getMovieLists)
 
 router.post('/new-group', requireAuth, createNewGroup)
 
