@@ -174,7 +174,7 @@
 .group-feed-switch button[aria-pressed='true'] {
   border-color: var(--color-p-red);
   background-color: var(--color-p-red);
-  color: #fff;
+  color: var(--small-text-color);
 }
 
 /*
