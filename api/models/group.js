@@ -125,6 +125,18 @@ const createGroupMovieList = async (groupId, listName) => {
   return result.rows[0]
 }
 
+const getGroupMovieLists = async (groupId) => {
+  const result = await pool.query(
+    `SELECT id, group_id, list_name, created_at
+     FROM movie_lists
+     WHERE group_id = $1
+     ORDER BY created_at, list_name`,
+    [groupId]
+  )
+
+  return result.rows
+}
+
 const makeNewGroup = async (groupName, userId) => {
   const result = await pool.query(
     `WITH new_group AS (
@@ -200,6 +212,7 @@ export {
   isGroupMember,
   updateGroupMemberLastReadAt,
   createGroupMovieList,
+  getGroupMovieLists,
   makeNewGroup,
   inviteNewUser,
   deleteGroup,

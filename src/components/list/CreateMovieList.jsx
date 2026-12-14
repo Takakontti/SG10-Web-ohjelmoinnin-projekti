@@ -69,7 +69,7 @@ export default function CreateMovieList() {
       setMessageType('success')
       setListName('')
       setTimeout(() => {
-        navigate('/GroupView', { state: { selectedGroupId } })
+        navigate('/GroupView', { state: { selectedGroupId, groupContent: 'lists' } })
       }, 1000)
     } catch (error) {
       console.error('Failed to create movie list:', error)
@@ -88,7 +88,7 @@ export default function CreateMovieList() {
         <button
           className='back-to-group-btn'
           type='button'
-          onClick={() => navigate('/GroupView', { state: { selectedGroupId } })}
+          onClick={() => navigate('/GroupView', { state: { selectedGroupId, groupContent: 'lists' } })}
         >
           <i className='bi bi-arrow-left' aria-hidden='true' />
           Takaisin ryhmään
