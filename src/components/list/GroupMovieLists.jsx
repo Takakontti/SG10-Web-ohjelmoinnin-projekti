@@ -49,9 +49,9 @@ export default function GroupMovieLists({ groupId, refresh }) {
           <i className='bi bi-collection-play-fill' aria-hidden='true' />
           <div>
             <h2>{list.list_name}</h2>
-              <time dateTime={list.created_at}>
-                Luotu {new Date(list.created_at).toLocaleDateString('fi-FI')}
-              </time>
+            <time dateTime={list.created_at}>
+              Luotu {new Date(list.created_at).toLocaleDateString('fi-FI')}
+            </time>
           </div>
         </li>
       ))}
