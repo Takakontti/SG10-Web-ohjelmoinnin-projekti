@@ -10,6 +10,7 @@
   overflow: auto;
   overflow-x: scroll;
   scroll-snap-type: x mandatory;
+  border: var(--border-5);
   border-radius: 5px;
   box-shadow: 0 0 10px var(--color-p-red);
   background-color: var(--main-bg-color);
@@ -100,6 +101,7 @@
 }
 
 .group-select-btn {
+  position: relative;
   display: flex;
   place-content: center;
   align-items: center;
@@ -111,6 +113,16 @@
   cursor: pointer;
   font-size: large;
   font-weight: 600;
+}
+
+.group-unread-indicator {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-p-red);
 }
 
 .group-chat-button-container {
@@ -157,6 +169,12 @@
 
 .group-feed-switch button {
   margin: 0;
+}
+
+.group-feed-switch button[aria-pressed='true'] {
+  border-color: var(--color-p-red);
+  background-color: var(--color-p-red);
+  color: var(--small-text-color);
 }
 
 /*

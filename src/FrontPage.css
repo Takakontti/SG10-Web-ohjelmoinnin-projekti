@@ -24,6 +24,10 @@
   color: var(--main-h1-color);
 }
 
+#own-review-container {
+  padding: 0.5rem;
+}
+
 .main-foundation {
   position: relative;
   display: inline-flex;
@@ -81,5 +85,6 @@
   .main-container{
     position: relative;
     margin-right: 5rem;
+    min-height: 60rem; /*This is for the "See own reviews" page so it doesnt just shrink to nothing if you arent logged in*/
   }
 }

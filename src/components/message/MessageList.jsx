@@ -6,7 +6,7 @@ import './MessageList.css'
 const PAGE_SIZE = 8
 const FIRST_ITEM_INDEX = 100000
 
-function MessageList({ groupId, refresh }) {
+function MessageList({ groupId, refresh, onMessagesRead }) {
   const [messages, setMessages] = useState([])
   const [hasMore, setHasMore] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -34,6 +34,7 @@ function MessageList({ groupId, refresh }) {
           params: { limit: PAGE_SIZE, offset: 0 },
           signal: controller.signal
         })
+        onMessagesRead(groupId)
         const initialMessages = [...response.data.messages].reverse()
         scrollAnchorRef.current = {
           index: FIRST_ITEM_INDEX + initialMessages.length - 1
@@ -53,7 +54,7 @@ function MessageList({ groupId, refresh }) {
     loadMessages()
 
     return () => controller.abort()
-  }, [route, groupId, refresh])
+  }, [route, groupId, refresh, onMessagesRead])
 
   useLayoutEffect(() => {
     if (scrollAnchorRef.current !== null) {

@@ -2,8 +2,10 @@ import { Router } from 'express'
 import {
   getGroupUsers,
   getAvailableGroups,
+  getAvailableReviewGroups,
   getGroupUsersExcludingSelf,
   createMovieList,
+  getMovieLists,
   createNewGroup,
   inviteUser,
   deleteSelectedGroup,
@@ -25,7 +27,11 @@ router.get('/:groupId/users', requireAuth, getGroupUsers)
 
 router.get('/user-groups', requireAuth, getAvailableGroups)
 
+router.get('/review-groups', requireAuth, getAvailableReviewGroups)
+
 router.post('/:groupId/lists/create', requireAuth, requireGroupAdmin, createMovieList)
+
+router.get('/:groupId/lists', requireAuth, requireGroupMember, getMovieLists)
 
 router.post('/new-group', requireAuth, createNewGroup)
 

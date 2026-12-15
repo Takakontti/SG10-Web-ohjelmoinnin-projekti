@@ -2,8 +2,10 @@ import { getIdByUser } from '../models/user.js'
 import { 
   getGroupUsernames,
   getUserGroups,
+  getUserReviewGroups,
   getGroupUsernamesExcludingSelf,
   createGroupMovieList,
+  getGroupMovieLists,
   makeNewGroup,
   inviteNewUser,
   deleteGroup,
@@ -34,6 +36,14 @@ const getGroupUsers = async (req, res, next) => {
     } catch (error) {
       return next(error)
     }
+  },
+  getAvailableReviewGroups = async (req, res, next) => {
+    try {
+      const groups = await getUserReviewGroups(req.user.id)
+      return res.status(200).json({ groups })
+    } catch (error) {
+      return next(error)
+    }
   }
 
 const getGroupUsersExcludingSelf = async (req, res, next) => {
@@ -60,6 +70,17 @@ const createMovieList = async (req, res, next) => {
     const list = await createGroupMovieList(groupId, listName)
 
     return res.status(201).json({ message: 'Movie list created successfully', list })
+  } catch (error) {
+    return next(error)
+  }
+}
+
+const getMovieLists = async (req, res, next) => {
+  const { groupId } = req.params
+
+  try {
+    const lists = await getGroupMovieLists(groupId)
+    return res.status(200).json({ lists })
   } catch (error) {
     return next(error)
   }
@@ -188,8 +209,10 @@ const kickUser = async (req, res, next) => {
 export {
   getGroupUsers,
   getAvailableGroups,
+  getAvailableReviewGroups,
   getGroupUsersExcludingSelf,
   createMovieList,
+  getMovieLists,
   createNewGroup,
   inviteUser,
   deleteSelectedGroup,

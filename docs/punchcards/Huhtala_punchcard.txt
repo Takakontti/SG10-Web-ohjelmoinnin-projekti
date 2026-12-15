@@ -238,3 +238,32 @@ Starting on group settings, leaving and adding error handling to group invitatio
 Cranking out things 18:30 - 23:00
 
 Merge into main ?? - ??
+
+-----------------------------------------------------------------------------------------------------------------
+
+07/12
+
+Starting on adding star button functionality 21:00 - 22:30
+(Added a crude implementation of seeing your own reviews, Only problem is the dots on the side of the list, list style none probably fixes that)
+
+-----------------------------------------------------------------------------------------------------------------
+
+08/12 (The date is actually 09/12 but who cares im living in 08/12)
+
+Making api routes for review changes 00:00 - 03:00 (09/12 morning)
+
+Made some css changes for consistency - || -
+
+-----------------------------------------------------------------------------------------------------------------
+
+10/12
+
+Making the api route + frontend for review editing 06:00 - 08:00
+
+-----------------------------------------------------------------------------------------------------------------
+
+11/12
+
+Made own reviews phone compatible 01:30 - 02:00
+
+Random changes idk??? sometime after TGA - 07:15

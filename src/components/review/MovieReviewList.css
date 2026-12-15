@@ -6,6 +6,18 @@
   height: min-content;
 }
 
+.movie-review-list-container h1 {
+  margin-bottom: 15px;
+}
+
+#own-review-list-container {
+  padding: 0;
+}
+
+#review-error-form-settings {
+  margin-top: 15px;
+}
+
 #user-specific-groups {
   box-shadow: 0 0 10px color-mix(in srgb, var(--color-p-red) 25%, var(--main-bg-color) 75%);;
 }
@@ -71,4 +83,11 @@
   font-size: 1rem;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   white-space: pre-wrap;
+}
+
+@media (max-width: 450px) {
+  #own-review-list-container {
+    position: relative;
+    left: 10px;
+  }
 }

@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { postReview, getReview, getGroupReviews, getAllUserGroupReviews } from '../controllers/reviewController.js'
+import { postReview, getReview, getGroupReviews, getAllUserGroupReviews, getOwnReviews, removeUserReview, updateUserReview } from '../controllers/reviewController.js'
 import { requireAuth } from '../middleware/auth.js'
 
 const router = Router()
@@ -11,5 +11,11 @@ router.get('/get/group/:groupID', getGroupReviews)
 router.get('/get/:id', getReview)
 
 router.get('/get/user/:id', requireAuth, getAllUserGroupReviews)
+
+router.get('/ownReviews', requireAuth, getOwnReviews)
+
+router.delete('/delete/:reviewId', requireAuth, removeUserReview)
+
+router.put('/update/:reviewId', requireAuth, updateUserReview)
 
 export default router

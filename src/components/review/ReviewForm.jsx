@@ -26,7 +26,7 @@ function ReviewForm({
   useEffect(() => {
     const loadGroups = async () => {
       try {
-        const response = await axios.get('/api/groups/user-groups')
+        const response = await axios.get('/api/groups/review-groups')
         setGroups(response.data.groups)
         setSelectedGroupId(response.data.groups[0].id)
       } catch (error) {

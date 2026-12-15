@@ -9,8 +9,8 @@ import Register from './components/Register'
 import Login from './components/Login'
 import GroupView from './components/group/GroupView'
 import SearchResults from './components/search/SearchResults'
-import CreateMovieList from './components/CreateMovieList'
-import Review from './components/review/Review'
+import CreateMovieList from './components/list/CreateMovieList'
+import OwnReviews from './components/review/OwnReviews'
 import MoviePage from './components/search/MoviePage'
 import TopBar from './components/TopBar'
 
@@ -26,7 +26,7 @@ function App() {
         <Route path='/search' element={<SearchResults />} />
         <Route path='/GroupView' element={<GroupView />} />
         <Route path='/CreateMovieList' element={<CreateMovieList />} />
-        <Route path='/MovieReviews' element={<Review />} />
+        <Route path='/OwnReviews' element={<OwnReviews />} />
         <Route path='/movie' element={<MoviePage />} />
       </Routes>
       <AboutBar />

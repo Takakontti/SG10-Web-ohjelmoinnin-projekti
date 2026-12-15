@@ -13,8 +13,8 @@ export default function NavBar(){
     navigate('/GroupView')
   }
 
-  const movieReview = () => {
-    navigate('/MovieReviews')
+  const ownReviews = () => {
+    navigate('/OwnReviews')
   }
 
   return(
@@ -25,7 +25,7 @@ export default function NavBar(){
       <button className="nav-btn" onClick={groupPage}>
         <i className="bi bi-people-fill" aria-hidden="true" />
       </button>
-      <button className="nav-btn" onClick={movieReview}>
+      <button className="nav-btn" onClick={ownReviews}>
         <i className="bi bi-star-fill" aria-hidden="true" />
       </button>
     </nav>
