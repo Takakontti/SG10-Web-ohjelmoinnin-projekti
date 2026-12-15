@@ -31,7 +31,7 @@ export const search = async (req, res, next) => {
 
     const searchResultsResolvedPosterPath = searchResultsRaw.map(obj => {
       if(obj.poster_path === null){
-        return 'src/assets/posterNotFound.png'
+        return '/posterNotFound.png'
       }else{
         return `https://image.tmdb.org/t/p/w342${obj.poster_path}`
       }
@@ -142,7 +142,7 @@ export const getMovieById = async (req,res,next) => {
 
     function resolvePosterPath(){
       if(resultsRaw.data.poster_path === null){
-        return 'src/assets/posterNotFound.png'
+        return '/posterNotFound.png'
       }else{
         return `https://image.tmdb.org/t/p/w342${resultsRaw.data.poster_path}`
       }
@@ -228,7 +228,7 @@ export const getFrontPageMovies = async (req,res,next) => {
 
     const discoverResultsResolvedPosterPath = discoverResultsRaw.map(obj => {
       if(obj.poster_path === null){
-        return 'src/assets/posterNotFound.png'
+        return '/posterNotFound.png'
       }else{
         return `https://image.tmdb.org/t/p/w342${obj.poster_path}`
       }

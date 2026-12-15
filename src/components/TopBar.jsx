@@ -21,7 +21,7 @@ export default function TopBar(){
   return(
     <header>
       <button className='service-logo' onClick={() => navigate('/')}>
-        <img type='svg' src="src/assets/MovCha_logo.svg" alt="MovCha logo" />
+        <img type='svg' src="/MovCha_logo.svg" alt="MovCha logo" />
       </button>
       <div className='auth-buttons'>
         <button className="logout_button" onClick={logout}>
