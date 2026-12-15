@@ -28,17 +28,17 @@ function OwnReviews() {
 
     // This and the IF below it just check if you made any changes to the review or not
     function handleChange(){
-        for (let i = 0; i < reviews.length; i++) {
-            if (reviews[i].id === reviewId) {
-                return reviews[i].review
-            }
+      for (let i = 0; i < reviews.length; i++) {
+        if (reviews[i].id === reviewId) {
+          return reviews[i].review
         }
+      }
     }
     const oldReviewText = handleChange()
 
     if (rating === oldRating && editedReview === oldReviewText) {
-        setErrors({ form: 'Tee vähintään yksi muutos arvosteluun.' })
-        return
+      setErrors({ form: 'Tee vähintään yksi muutos arvosteluun.' })
+      return
     }
 
     try {
@@ -48,11 +48,11 @@ function OwnReviews() {
         reviewText: editedReview
       })
 
-    setReviews(reviews.map(review =>
+      setReviews(reviews.map(review =>
         review.id === reviewId
-        ? { ...review, stars: rating * 2, review: editedReview }
-        : review
-    ))
+          ? { ...review, stars: rating * 2, review: editedReview }
+          : review
+      ))
 
       setSuccess({ form: `Arvostelu päivitetty onnistuneesti.` })
     } catch (error) {
@@ -64,139 +64,143 @@ function OwnReviews() {
   function showEditForm() {
     if(editFormPopUp) {
 
-        return (
-            <div id='own-review-form-container' className='review-form-container'>
-            <h2 className='review-title'>Päivitä arvostelu</h2>
-            <form onSubmit={handleSubmit}>
-                <div className='review-stars-box'>
-                <label className='form-label'>Tähdet:</label>
-                <div
-                    className='star-rating'
-                    onMouseLeave={() => setTemporaryRating(0)}
-                >
-                    {STARS.map((star) => (
-                    <span className='star-rating-item' key={star}>
-                        <i className={`bi ${getStarIcon(visualRating, star)} star-rating-icon`} aria-hidden='true' />
-                        <button
-                        className='star-rating-choice star-rating-half-left'
-                        type='button'
-                        onMouseEnter={() => setTemporaryRating(star - 0.5)}
-                        onClick={() => setRating(star - 0.5)}
-                        />
-                        <button
-                        className='star-rating-choice star-rating-half-right'
-                        type='button'
-                        onMouseEnter={() => setTemporaryRating(star)}
-                        onClick={() => setRating(star)}
-                        />
-                    </span>
-                    ))}
-                </div>
-                </div>
+      return (
+        <div id='own-review-form-container' className='review-form-container'>
+          <h2 className='review-title'>Päivitä arvostelu</h2>
+          <form onSubmit={handleSubmit}>
+            <div className='review-stars-box'>
+              <label className='form-label'>Tähdet:</label>
+              <div
+                className='star-rating'
+                onMouseLeave={() => setTemporaryRating(0)}
+              >
+                {STARS.map((star) => (
+                  <span className='star-rating-item' key={star}>
+                    <i className={`bi ${getStarIcon(visualRating, star)} star-rating-icon`} aria-hidden='true' />
+                    <button
+                      className='star-rating-choice star-rating-half-left'
+                      type='button'
+                      onMouseEnter={() => setTemporaryRating(star - 0.5)}
+                      onClick={() => setRating(star - 0.5)}
+                    />
+                    <button
+                      className='star-rating-choice star-rating-half-right'
+                      type='button'
+                      onMouseEnter={() => setTemporaryRating(star)}
+                      onClick={() => setRating(star)}
+                    />
+                  </span>
+                ))}
+              </div>
+            </div>
                 
-                <div className='review-comment-box'>
-                <label className='form-label'>Arvostelu:</label>
-                <textarea
-                    className='rating-text'
-                    rows={5}
-                    placeholder='Kirjoita arvostelu...'
-                    value={editedReview}
-                    onChange={(event) => setEditedReview(event.target.value)}
-                />
-                </div>
-                <button className='review-button' onClick={() => {
-                    setEditFormPopUp(false)
-                    setRating(0)
-                    }}>Takaisin</button>
-                <button className='review-button' type='submit'>Lähetä</button>
-                {errors.form && <p className='submit-alert' role='alert'>{errors.form}</p>}
-                {success.form && <p className='submit-success' role='status'>{success.form}</p>}
-            </form>
+            <div className='review-comment-box'>
+              <label className='form-label'>Arvostelu:</label>
+              <textarea
+                className='rating-text'
+                rows={5}
+                placeholder='Kirjoita arvostelu...'
+                value={editedReview}
+                onChange={(event) => setEditedReview(event.target.value)}
+              />
             </div>
-        )
+            <button className='review-button' onClick={() => {
+              setEditFormPopUp(false)
+              setRating(0)
+            }}>Takaisin</button>
+            <button className='review-button' type='submit'>Lähetä</button>
+            {errors.form && <p className='submit-alert' role='alert'>{errors.form}</p>}
+            {success.form && <p className='submit-success' role='status'>{success.form}</p>}
+          </form>
+        </div>
+      )
     } else {
-        console.log(reviews)
+      console.log(reviews)
 
-        return (
-            <div id='own-review-list-container' className='movie-review-list-container'>
-                <h1>Omat arvostelut</h1>
-                <ul id='own-review'>
-                {reviews.map((review) => {
-                const title = review.movie_title || `Elokuva ${review.movie_id}`
-                const originalTitle = review.movie_original_title
-                const releaseYear = review.movie_release_year
-                const postedDate = new Date(review.posted_date).toLocaleDateString('fi-FI')
+      return (
+        <div id='own-review-list-container' className='movie-review-list-container'>
+          <h1>Omat arvostelut</h1>
+          <ul id='own-review'>
+            {reviews.map((review) => {
+              const title = review.movie_title || `Elokuva ${review.movie_id}`
+              const originalTitle = review.movie_original_title
+              const releaseYear = review.movie_release_year
+              const postedDate = new Date(review.posted_date).toLocaleDateString('fi-FI')
 
-                return (
-                    <li id='own-review' className='review' key={review.id}>
-                    <div className='review-card'>
-                        {postedDate && <time className='review-post-date'>{postedDate}</time>}
-                        <img
-                            className='review-poster'
-                            src={review.movie_poster_path || 'src/assets/posterNotFound.png'}
-                            alt={`${title} poster`}
-                        />
-                        <div className='review-movie-rating'>
-                            <div className='review-movie-details'>
-                            <div className='review-title-row'>
-                                <h3>{title}</h3>
-                                {releaseYear && <span className='review-release-year'>({releaseYear})</span>}
-                            </div>
-                            {originalTitle && <p className='review-original-title'>{originalTitle}</p>}
-                            </div>
-                            <div className='review-stars' role='img'>
-                            {STARS.map((star) => (
-                                <i
-                                className={`bi ${getStarIcon((review.stars / 2), star)} star-rating-icon`}
-                                key={star}
-                                aria-hidden='true'
-                                />
-                            ))}
-                            </div>
-                            <div id='review-error-form-settings' className='group-creation-alert-field'>
-                            {errors[review.id] && <Alert className='group-creation-error' variant="danger" role="alert">{errors[review.id]}</Alert>}
-                            {success[review.id] && <Alert className='group-creation-success' variant="success" role="alert">{success[review.id]}</Alert>}
-                            </div>
+              return (
+                <li id='own-review' className='review' key={review.id}>
+                  <div className='review-card'>
+                    {postedDate && <time className='review-post-date'>{postedDate}</time>}
+                    <img
+                      className='review-poster'
+                      src={review.movie_poster_path || 'src/assets/posterNotFound.png'}
+                      alt={`${title} poster`}
+                    />
+                    <div className='review-movie-rating'>
+                      <div className='review-movie-details'>
+                        <div className='review-title-row'>
+                          <h3>{title}</h3>
+                          {releaseYear && <span className='review-release-year'>({releaseYear})</span>}
                         </div>
-                        <div className='review-button-container'>
-                            <button id='review-button' onClick={() => deleteReview(review.id)}>Poista</button>
-                            <button id='review-button' onClick={() => {
-                                setSelectedReview(review)
-                                setEditedReview(review.review)
-                                setRating(review.stars / 2)
-                                setOldRating(review.stars / 2)
-                                setEditFormPopUp(true)
-                                setSuccess({ form: undefined })
-                                setErrors({ form: undefined })
-                            }}>Muokkaa</button>
-                        </div>
+                        {originalTitle && <p className='review-original-title'>{originalTitle}</p>}
+                      </div>
+                      <div className='review-stars' role='img'>
+                        {STARS.map((star) => (
+                          <i
+                            className={`bi ${getStarIcon((review.stars / 2), star)} star-rating-icon`}
+                            key={star}
+                            aria-hidden='true'
+                          />
+                        ))}
+                      </div>
+                      <div id='review-error-form-settings' className='group-creation-alert-field'>
+                        {errors[review.id] && <Alert className='group-creation-error' variant="danger" role="alert">{errors[review.id]}</Alert>}
+                        {success[review.id] && <Alert className='group-creation-success' variant="success" role="alert">{success[review.id]}</Alert>}
+                      </div>
                     </div>
-                    <p className='review-comment'>{review.review}</p>
-                    </li>
-                    )
-                })}
-                </ul>
-            </div>
-        )
-        }
+                    <div className='review-button-container'>
+                      <button id='review-button' onClick={() => deleteReview(review.id)}>
+                        <i className='bi bi-trash-fill'></i>
+                      </button>
+                      <button id='review-button' onClick={() => {
+                        setSelectedReview(review)
+                        setEditedReview(review.review)
+                        setRating(review.stars / 2)
+                        setOldRating(review.stars / 2)
+                        setEditFormPopUp(true)
+                        setSuccess({ form: undefined })
+                        setErrors({ form: undefined })
+                      }}>
+                        <i className='bi bi-pencil-square'></i>
+                      </button>
+                    </div>
+                  </div>
+                  <p className='review-comment'>{review.review}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )
     }
+  }
 
   const deleteReview = async (reviewId) => {
     try {
-        await axios.delete(`/api/reviews/delete/${reviewId}`)
+      await axios.delete(`/api/reviews/delete/${reviewId}`)
 
-        //This updates the array so we can actually visibly "Delete" the reviews
-        //from the page without fetching the whole array again from the database.
-        setReviews(reviews.filter(specificReview => specificReview.id !== reviewId))
+      //This updates the array so we can actually visibly "Delete" the reviews
+      //from the page without fetching the whole array again from the database.
+      setReviews(reviews.filter(specificReview => specificReview.id !== reviewId))
 
-        //The [reviewId] is used to get the error to show up on the actual review
-        //it self instead of on all reviews at the same time
-        setErrors({ [reviewId]: undefined })
-        setSuccess({ [reviewId]: 'Poistaminen onnistui' })
+      //The [reviewId] is used to get the error to show up on the actual review
+      //it self instead of on all reviews at the same time
+      setErrors({ [reviewId]: undefined })
+      setSuccess({ [reviewId]: 'Poistaminen onnistui' })
 
     } catch {
-        setSuccess({ [reviewId]: undefined })
-        setErrors({ [reviewId]: 'Poistaminen epäonnistui' })
+      setSuccess({ [reviewId]: undefined })
+      setErrors({ [reviewId]: 'Poistaminen epäonnistui' })
     }
   }
   
@@ -217,14 +221,14 @@ function OwnReviews() {
 
   return (
     <>
-    <div className='main-foundation'>
+      <div className='main-foundation'>
 
         <NavBar />
 
         <div id='own-review-container' className='main-container'>
-            {showEditForm()}
+          {showEditForm()}
         </div>
-    </div>
+      </div>
     </>
   )
 }

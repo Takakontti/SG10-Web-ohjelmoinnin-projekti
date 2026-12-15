@@ -32,8 +32,8 @@ export default function GroupView() {
   const handleMessagesRead = useCallback((groupId) => {
     setGroups((currentGroups) => currentGroups.map((group) => (
       group.id === groupId 
-      ? { ...group, hasUnreadMessages: false } 
-      : group
+        ? { ...group, hasUnreadMessages: false } 
+        : group
     )))
   }, [])
 
