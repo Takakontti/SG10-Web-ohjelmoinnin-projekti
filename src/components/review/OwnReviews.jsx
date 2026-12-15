@@ -133,7 +133,7 @@ function OwnReviews() {
                     {postedDate && <time className='review-post-date'>{postedDate}</time>}
                     <img
                       className='review-poster'
-                      src={review.movie_poster_path || 'src/assets/posterNotFound.png'}
+                      src={review.movie_poster_path || '/posterNotFound.png'}
                       alt={`${title} poster`}
                     />
                     <div className='review-movie-rating'>
