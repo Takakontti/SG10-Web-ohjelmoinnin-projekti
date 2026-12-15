@@ -92,3 +92,16 @@
   margin: 0 0 0.5rem;
   color: var(--input-text-color);
 }
+
+.review-button-container button {
+  display: flex;
+  background-color: color-mix(in srgb, var(--group-button-bg) 60%, var(--main-bg-color-2) 40%);
+  height: 3rem;
+  width: 3rem;
+  justify-content: center;
+}
+
+.review-button-container button i {
+  font-size: 1.5rem;
+  color: var(--nav-button-icon-color);
+}

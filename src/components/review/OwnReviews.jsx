@@ -159,7 +159,9 @@ function OwnReviews() {
                       </div>
                     </div>
                     <div className='review-button-container'>
-                      <button id='review-button' onClick={() => deleteReview(review.id)}>Poista</button>
+                      <button id='review-button' onClick={() => deleteReview(review.id)}>
+                        <i className='bi bi-trash-fill'></i>
+                      </button>
                       <button id='review-button' onClick={() => {
                         setSelectedReview(review)
                         setEditedReview(review.review)
@@ -168,7 +170,9 @@ function OwnReviews() {
                         setEditFormPopUp(true)
                         setSuccess({ form: undefined })
                         setErrors({ form: undefined })
-                      }}>Muokkaa</button>
+                      }}>
+                        <i className='bi bi-pencil-square'></i>
+                      </button>
                     </div>
                   </div>
                   <p className='review-comment'>{review.review}</p>
